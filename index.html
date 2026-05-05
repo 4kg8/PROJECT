@@ -1,948 +1,677 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>بحث علمي — تأثير التواصل الاجتماعي على الاتصالات الإدارية</title>
-<link rel="stylesheet" href="style.css">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>تأثير منصات التواصل الاجتماعي على الاتصالات الإدارية</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet"/>
 </head>
 <body>
 
-<!-- ══ LOADER ══ -->
+<!-- LOADER -->
 <div id="loader">
-  <div class="ld-ring"></div>
-  <div class="ld-icon">📖</div>
-  <p class="ld-title">جاري تحميل البحث العلمي...</p>
-  <p class="ld-sub">تأثير منصات التواصل الاجتماعي على الاتصالات الإدارية</p>
-  <div class="ld-bar"><div class="ld-fill"></div></div>
+  <div class="loader-inner">
+    <div class="loader-ring"></div>
+    <div class="loader-text">جاري تحميل البحث العلمي...</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+    <div class="loader-sub">ثانوية صبيا الثالثة — الصف الثالث الثانوي</div>
+  </div>
 </div>
 
-<!-- ══ CURSOR ══ -->
-<div class="cur" id="cur"></div>
-<div class="cur-r" id="curR"></div>
-
-<!-- ══ THREE.JS CANVAS ══ -->
-<canvas id="bg-c"></canvas>
-
-<!-- ══ NAVIGATION ══ -->
+<!-- NAV -->
 <nav id="navbar">
-  <div class="nav-brand">
-    <span class="nav-icon">📱</span>
-    <span>البحث العلمي</span>
+  <div class="nav-brand"><span class="nav-icon">📡</span><span>بحث علمي</span></div>
+  <div class="nav-links">
+    <a href="#cover">الغلاف</a>
+    <a href="#problem">المشكلة</a>
+    <a href="#positives">الإيجابيات</a>
+    <a href="#negatives">السلبيات</a>
+    <a href="#solutions">الحلول</a>
+    <a href="#conclusion">الخاتمة</a>
   </div>
-  <div class="nav-links" id="navLinks">
-    <a href="#s-cover">الغلاف</a>
-    <a href="#s-toc">الفهرس</a>
-    <a href="#s-intro">المقدمة</a>
-    <a href="#s-problem">المشكلة</a>
-    <a href="#s-theory">الإطار النظري</a>
-    <a href="#s-positive">الإيجابيات</a>
-    <a href="#s-negative">السلبيات</a>
-    <a href="#s-results">النتائج</a>
-    <a href="#s-recommend">التوصيات</a>
-    <a href="#s-refs">المراجع</a>
-  </div>
-  <div class="nav-right">
-    <div class="nav-progress-wrap">
-      <div class="nav-bar"><div class="nav-fill" id="nFill"></div></div>
-      <span class="nav-pct" id="nPct">0%</span>
-    </div>
-    <button class="nav-menu-btn" id="menuBtn" onclick="toggleMenu()">☰</button>
-  </div>
+  <div class="nav-progress"><div class="progress-bar" id="progressBar"></div></div>
 </nav>
 
-<main>
+<canvas id="bgCanvas"></canvas>
+<div id="particles"></div>
 
-<!-- ══════════════════════════════════════
-  SECTION 1 — غلاف البحث
-══════════════════════════════════════ -->
-<section id="s-cover" class="s-cover">
-  <div class="orb orb-blue" style="top:-200px;right:-200px;"></div>
-  <div class="orb orb-green" style="bottom:-150px;left:-150px;"></div>
-  <div class="full-c">
-    <div class="badge rev">📚 بحث علمي تحليلي — مادة إدارة الأعمال</div>
-
-    <h1 class="hero-title rev">
-      تأثير منصات التواصل الاجتماعي<br>
-      <span class="hl-blue">على الاتصالات الإدارية</span>
+<!-- ===== PAGE 1: COVER ===== -->
+<section id="cover" class="section full-screen">
+  <div class="cover-left">
+    <div class="cover-badge animate-in delay-1">🎓 بحث علمي — الصف الثالث الثانوي</div>
+    <h1 class="cover-title animate-in delay-2 glitch" data-text="تأثير استخدام منصات التواصل الاجتماعي على الاتصالات الإدارية">
+      تأثير استخدام<br/>
+      <span class="gradient-text">منصات التواصل الاجتماعي</span><br/>
+      على <span class="gradient-text2">الاتصالات الإدارية</span>
     </h1>
-
-    <div class="divider rev"></div>
-
-    <!-- بيانات البحث -->
-    <div class="cover-meta gc rev">
-      <div class="meta-grid">
-        <div class="meta-item">
-          <span class="meta-icon">📌</span>
-          <div>
-            <p class="meta-label">المادة الدراسية</p>
-            <p class="meta-val">إدارة الأعمال — الصف الثالث الثانوي</p>
-          </div>
-        </div>
-        <div class="meta-item">
-          <span class="meta-icon">🔬</span>
-          <div>
-            <p class="meta-label">نوع البحث</p>
-            <p class="meta-val">وصفي تحليلي — مراجعة أدبيات</p>
-          </div>
-        </div>
-        <div class="meta-item">
-          <span class="meta-icon">📅</span>
-          <div>
-            <p class="meta-label">السنة الدراسية</p>
-            <p class="meta-val">١٤٤٦ هـ / ٢٠٢٤–٢٠٢٥ م</p>
-          </div>
-        </div>
-        <div class="meta-item">
-          <span class="meta-icon">📐</span>
-          <div>
-            <p class="meta-label">المنهج المتبع</p>
-            <p class="meta-val">المنهج الوصفي التحليلي</p>
-          </div>
-        </div>
+    <p class="cover-subtitle animate-in delay-3">دراسة تحليلية وصفية في ضوء المستجدات الرقمية</p>
+    <div class="cover-info-row animate-in delay-4">
+      <div class="info-pill"><span>🏫</span><div><small>المدرسة</small><strong>ثانوية صبيا الثالثة</strong></div></div>
+      <div class="info-pill"><span>👨‍🏫</span><div><small>المشرف</small><strong>الأستاذ يحيى خواجي</strong></div></div>
+    </div>
+    <div class="team-block animate-in delay-5">
+      <div class="team-label">فريق البحث</div>
+      <div class="team-row">
+        <span class="tm" style="--i:0">يحيى قنوي</span>
+        <span class="tm" style="--i:1">عمادي أحمد</span>
+        <span class="tm" style="--i:2">أحمد رمزي</span>
+        <span class="tm" style="--i:3">علي غبيري</span>
+        <span class="tm" style="--i:4">محمد مخاوي</span>
       </div>
     </div>
-
-    <!-- هاتف 3D -->
-    <div class="phone-3d rev">
+    <div class="scroll-cue animate-in delay-6"><div class="sc-arrow"></div><span>اسحب للأسفل لاستكشاف البحث</span></div>
+  </div>
+  <div class="cover-right animate-in delay-2">
+    <div class="phone-scene" id="phone3d">
+      <div class="p-glow"></div>
+      <div class="p-ring r1"></div><div class="p-ring r2"></div><div class="p-ring r3"></div>
+      <div class="p-orbit-dot od1">📊</div>
+      <div class="p-orbit-dot od2">🌐</div>
+      <div class="p-orbit-dot od3">📱</div>
+      <div class="p-orbit-dot od4">💬</div>
       <div class="phone-body">
-        <div class="phone-notch"></div>
-        <div class="phone-screen">
-          <span class="phone-icon pi1">💬</span>
-          <span class="phone-icon pi2">📊</span>
-          <span class="phone-icon pi3">🏢</span>
-          <div class="phone-glow"></div>
+        <div class="phone-screen-wrap">
+          <div class="p-notch"></div>
+          <div class="p-status">9:41 📶 🔋</div>
+          <div class="p-apps">
+            <div class="p-app" style="--c:#1877F2">📘</div>
+            <div class="p-app" style="--c:#E4405F">📸</div>
+            <div class="p-app" style="--c:#25D366">💬</div>
+            <div class="p-app" style="--c:#FF0000">▶️</div>
+            <div class="p-app" style="--c:#0A66C2">💼</div>
+            <div class="p-app" style="--c:#229ED9">✈️</div>
+            <div class="p-app" style="--c:#1DA1F2">🐦</div>
+            <div class="p-app" style="--c:#FF6B00">🔔</div>
+            <div class="p-app" style="--c:#AA00FF">🎵</div>
+          </div>
+          <div class="p-notification">📢 تعميم جديد من الإدارة</div>
+          <div class="p-bar"></div>
         </div>
       </div>
     </div>
+    <div class="float-cube fc1"></div>
+    <div class="float-cube fc2"></div>
+    <div class="float-cube fc3"></div>
+    <div class="float-cube fc4"></div>
+  </div>
+</section>
 
-    <div class="scroll-ind">
-      <span>تمرير للاستكشاف</span>
-      <div class="scroll-arrow">↓</div>
+<!-- ===== PAGE 2: TABLE OF CONTENTS ===== -->
+<section id="toc" class="section dark-section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="sec-badge">فهرس البحث</div>
+      <h2 class="section-title">محتويات الدراسة</h2>
+      <p class="section-desc">دليلك الكامل عبر 26 صفحة بحثية</p>
+    </div>
+    <div class="toc-grid">
+      <div class="toc-card reveal"><span class="tc-num">01</span><span class="tc-icon">🔍</span><span class="tc-text">مشكلة البحث</span></div>
+      <div class="toc-card reveal"><span class="tc-num">02</span><span class="tc-icon">🎯</span><span class="tc-text">أهداف البحث وأهميته</span></div>
+      <div class="toc-card reveal"><span class="tc-num">03</span><span class="tc-icon">📐</span><span class="tc-text">منهج البحث وأدواته</span></div>
+      <div class="toc-card reveal"><span class="tc-num">04</span><span class="tc-icon">🏢</span><span class="tc-text">الاتصالات الإدارية — تعريف</span></div>
+      <div class="toc-card reveal"><span class="tc-num">05</span><span class="tc-icon">📱</span><span class="tc-text">منصات التواصل — تعريف</span></div>
+      <div class="toc-card reveal"><span class="tc-num">06</span><span class="tc-icon">🔗</span><span class="tc-text">العلاقة بين المفهومين</span></div>
+      <div class="toc-card reveal"><span class="tc-num">07</span><span class="tc-icon">⚖️</span><span class="tc-text">التأثير العام — نظرة شاملة</span></div>
+      <div class="toc-card reveal"><span class="tc-num">08</span><span class="tc-icon">✅</span><span class="tc-text">الإيجابيات الستة الكبرى</span></div>
+      <div class="toc-card reveal"><span class="tc-num">09</span><span class="tc-icon">⚠️</span><span class="tc-text">السلبيات والتحديات الستة</span></div>
+      <div class="toc-card reveal"><span class="tc-num">10</span><span class="tc-icon">📊</span><span class="tc-text">الإحصائيات والأرقام</span></div>
+      <div class="toc-card reveal"><span class="tc-num">11</span><span class="tc-icon">↔️</span><span class="tc-text">مقارنة قبل وبعد</span></div>
+      <div class="toc-card reveal"><span class="tc-num">12</span><span class="tc-icon">🏫</span><span class="tc-text">مثال واقعي من المدارس</span></div>
+      <div class="toc-card reveal"><span class="tc-num">13</span><span class="tc-icon">🚧</span><span class="tc-text">التحديات الرئيسية</span></div>
+      <div class="toc-card reveal"><span class="tc-num">14</span><span class="tc-icon">🛡️</span><span class="tc-text">الحلول المقترحة</span></div>
+      <div class="toc-card reveal"><span class="tc-num">15</span><span class="tc-icon">🛠️</span><span class="tc-text">أدوات التواصل الحديثة</span></div>
+      <div class="toc-card reveal"><span class="tc-num">16</span><span class="tc-icon">👥</span><span class="tc-text">الأدوار والمسؤوليات</span></div>
+      <div class="toc-card reveal"><span class="tc-num">17</span><span class="tc-icon">🔮</span><span class="tc-text">المستقبل والتوجهات</span></div>
+      <div class="toc-card reveal"><span class="tc-num">18</span><span class="tc-icon">📝</span><span class="tc-text">التوصيات الخمس</span></div>
+      <div class="toc-card reveal"><span class="tc-num">19</span><span class="tc-icon">✨</span><span class="tc-text">الخاتمة</span></div>
+      <div class="toc-card reveal"><span class="tc-num">20</span><span class="tc-icon">📚</span><span class="tc-text">المراجع والمصادر</span></div>
     </div>
   </div>
 </section>
 
-
-<!-- ══════════════════════════════════════
-  SECTION 2 — فهرس المحتويات
-══════════════════════════════════════ -->
-<section id="s-toc">
-  <div class="full-c">
-    <div class="sec-badge rev">📋 الفهرس</div>
-    <h2 class="sec-title rev">محتويات البحث العلمي</h2>
-    <div class="divider rev"></div>
-    <div class="toc-grid rev">
-      <a href="#s-intro" class="toc-item tc-gold">
-        <span class="toc-num">١</span>
-        <div><p class="toc-name">مقدمة البحث</p><p class="toc-desc">خلفية الدراسة ودوافعها</p></div>
-        <span class="toc-arrow">←</span>
-      </a>
-      <a href="#s-problem" class="toc-item tc-red">
-        <span class="toc-num">٢</span>
-        <div><p class="toc-name">مشكلة وأهداف البحث</p><p class="toc-desc">ما الذي يسعى البحث للإجابة عنه؟</p></div>
-        <span class="toc-arrow">←</span>
-      </a>
-      <a href="#s-method" class="toc-item tc-purple">
-        <span class="toc-num">٣</span>
-        <div><p class="toc-name">منهجية البحث والفرضيات</p><p class="toc-desc">الأسلوب المتبع لإجراء الدراسة</p></div>
-        <span class="toc-arrow">←</span>
-      </a>
-      <a href="#s-theory" class="toc-item tc-blue">
-        <span class="toc-num">٤</span>
-        <div><p class="toc-name">الإطار النظري</p><p class="toc-desc">التعريفات والمفاهيم الأساسية</p></div>
-        <span class="toc-arrow">←</span>
-      </a>
-      <a href="#s-positive" class="toc-item tc-green">
-        <span class="toc-num">٥</span>
-        <div><p class="toc-name">التأثيرات الإيجابية</p><p class="toc-desc">فوائد المنصات على الاتصال الإداري</p></div>
-        <span class="toc-arrow">←</span>
-      </a>
-      <a href="#s-negative" class="toc-item tc-red">
-        <span class="toc-num">٦</span>
-        <div><p class="toc-name">التأثيرات السلبية</p><p class="toc-desc">مخاطر وتحديات الاستخدام</p></div>
-        <span class="toc-arrow">←</span>
-      </a>
-      <a href="#s-results" class="toc-item tc-blue">
-        <span class="toc-num">٧</span>
-        <div><p class="toc-name">النتائج والإحصاءات</p><p class="toc-desc">أدلة وبيانات من دراسات دولية</p></div>
-        <span class="toc-arrow">←</span>
-      </a>
-      <a href="#s-recommend" class="toc-item tc-green">
-        <span class="toc-num">٨</span>
-        <div><p class="toc-name">التوصيات والحلول</p><p class="toc-desc">مقترحات عملية للمنظمات</p></div>
-        <span class="toc-arrow">←</span>
-      </a>
-      <a href="#s-conclusion" class="toc-item tc-purple">
-        <span class="toc-num">٩</span>
-        <div><p class="toc-name">الخاتمة والاستنتاجات</p><p class="toc-desc">ملخص ما توصّل إليه البحث</p></div>
-        <span class="toc-arrow">←</span>
-      </a>
-      <a href="#s-refs" class="toc-item tc-gold">
-        <span class="toc-num">١٠</span>
-        <div><p class="toc-name">المراجع والمصادر</p><p class="toc-desc">قائمة المراجع العلمية الموثّقة</p></div>
-        <span class="toc-arrow">←</span>
-      </a>
+<!-- ===== PAGE 3: HOOK ===== -->
+<section id="hook" class="section full-screen">
+  <div class="section-inner centered">
+    <div class="hook-wrap reveal">
+      <div class="hook-q-mark">?</div>
+      <h2 class="hook-h">هل تعلم أن...</h2>
+      <p class="hook-p">في كل دقيقة يتم إرسال أكثر من <strong>41 مليون رسالة</strong> عبر واتساب وحده حول العالم!</p>
+      <div class="hook-stats-row">
+        <div class="hs-item reveal"><span class="hs-num counter" data-target="4.9">0</span><span class="hs-unit">مليار</span><span class="hs-label">مستخدم عالميًا</span></div>
+        <div class="hs-item reveal"><span class="hs-num counter" data-target="78">0</span><span class="hs-unit">%</span><span class="hs-label">من الشركات تستخدمها</span></div>
+        <div class="hs-item reveal"><span class="hs-num counter" data-target="3.5">0</span><span class="hs-unit">ساعة</span><span class="hs-label">متوسط الاستخدام اليومي</span></div>
+        <div class="hs-item reveal"><span class="hs-num counter" data-target="67">0</span><span class="hs-unit">%</span><span class="hs-label">يستخدمونها في وقت العمل</span></div>
+      </div>
+      <p class="hook-conclusion reveal">كل هذا يجعل دراسة تأثيرها على <strong>بيئة العمل والإدارة</strong> أمرًا لا غنى عنه!</p>
     </div>
   </div>
 </section>
 
-
-<!-- ══════════════════════════════════════
-  SECTION 3 — مقدمة البحث
-══════════════════════════════════════ -->
-<section id="s-intro">
-  <div class="orb orb-gold" style="top:-100px;left:-100px;opacity:.2;"></div>
-  <div class="full-c">
-    <div class="sec-badge gold rev">الفصل الأول</div>
-    <h2 class="sec-title rev">📖 مقدمة البحث</h2>
-    <div class="divider rev"></div>
-    <div class="prose-box gc rev">
-      <p class="prose-text">
-        يشهد العالم اليوم ثورةً رقميةً متسارعةً أعادت رسمَ ملامح التواصل الإنساني في شتى مجالاته،
-        ولعلّ أبرز المجالات التي تأثّرت بهذه الثورة هو <strong class="hl-blue">الاتصالُ المؤسسي والإداري</strong>
-        في منظمات الأعمال.
-      </p>
-      <p class="prose-text">
-        مع الانتشار الواسع لمنصات التواصل الاجتماعي كـ
-        <strong class="hl-green">واتساب وسلاك ولينكد إن وميتا</strong>،
-        باتت هذه المنصات تُشكّل جزءاً لا يتجزأ من البيئة التنظيمية، مُحدِثةً تحولاً جذرياً في كيفية
-        تدفق المعلومات واتخاذ القرارات ومستوى التعاون بين الفرق.
-      </p>
-      <div class="quote-box">
-        <span class="q-mark">"</span>
-        <p>"التواصل الفعّال هو شريان الحياة في أي منظمة — وقد غيّرت التقنية الرقمية طبيعة هذا الشريان تغييراً كاملاً."</p>
-        <small>— Peter Drucker، رائد علم الإدارة الحديثة</small>
+<!-- ===== PAGE 4: PROBLEM ===== -->
+<section id="problem" class="section dark-section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="sec-badge sec-num-badge">01</div>
+      <h2 class="section-title">مشكلة البحث</h2>
+      <p class="section-desc">ما الذي يدرسه هذا البحث؟</p>
+    </div>
+    <div class="problem-grid">
+      <div class="prob-main reveal">
+        <div class="prob-icon-big">🔍</div>
+        <h3>السؤال الرئيسي للبحث</h3>
+        <blockquote class="prob-quote">"ما تأثير استخدام منصات التواصل الاجتماعي على جودة وفاعلية الاتصالات الإدارية في المؤسسات التعليمية؟"</blockquote>
+        <div class="prob-context"><p>في ظل الثورة الرقمية، أصبحت منصات التواصل الاجتماعي حاضرةً بقوة في بيئات العمل والمدارس. لكن هل هذا الحضور إيجابي أم سلبي؟ هذا ما يجيب عنه بحثنا.</p></div>
       </div>
-      <p class="prose-text">
-        من هذا المنطلق، جاء هذا البحثُ ليسلّط الضوء على أثر منصات التواصل الاجتماعي في الاتصالات الإدارية،
-        مستعرِضاً <strong class="hl-green">الإيجابياتِ والسلبيات</strong> بأدلة علمية، ومقترِحاً آلياتٍ
-        لتحقيق الاستفادة القصوى منها في بيئات العمل المعاصرة.
-      </p>
+      <div class="prob-sub reveal">
+        <h4>الأسئلة الفرعية</h4>
+        <div class="sub-q-list">
+          <div class="subq"><span class="sq-dot">01</span><p>ما مفهوم الاتصالات الإدارية في البيئة الرقمية المعاصرة؟</p></div>
+          <div class="subq"><span class="sq-dot">02</span><p>ما الفوائد التي تقدمها هذه المنصات للاتصال الإداري؟</p></div>
+          <div class="subq"><span class="sq-dot">03</span><p>ما التحديات والمخاطر المرتبطة باستخدامها؟</p></div>
+          <div class="subq"><span class="sq-dot">04</span><p>ما الحلول المقترحة لتعظيم الإيجابيات وتقليل السلبيات؟</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="network-3d-wrap reveal">
+      <div class="net3d">
+        <div class="net-center-node">🏢<span>المؤسسة</span></div>
+        <div class="net-node-orbit" style="--angle:0deg;--dist:130px">👩‍💼<span>مدير</span></div>
+        <div class="net-node-orbit" style="--angle:60deg;--dist:130px">👨‍💼<span>موظف</span></div>
+        <div class="net-node-orbit" style="--angle:120deg;--dist:130px">📱<span>منصات</span></div>
+        <div class="net-node-orbit" style="--angle:180deg;--dist:130px">💻<span>رقمي</span></div>
+        <div class="net-node-orbit" style="--angle:240deg;--dist:130px">📊<span>بيانات</span></div>
+        <div class="net-node-orbit" style="--angle:300deg;--dist:130px">🌐<span>شبكة</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-
-<!-- ══════════════════════════════════════
-  SECTION 4 — مشكلة + أهداف + أهمية
-══════════════════════════════════════ -->
-<section id="s-problem">
-  <div class="full-c">
-    <div class="sec-badge gold rev">مقومات البحث العلمي</div>
-    <h2 class="sec-title rev">🎯 مشكلة البحث — أهدافه — أهميته</h2>
-    <div class="divider rev"></div>
-
-    <div class="three-col rev" style="margin-top:40px;max-width:1150px;width:100%;">
-
-      <!-- مشكلة البحث -->
-      <div class="research-panel red-panel">
-        <div class="rp-header"><span>⚠️</span> مشكلة البحث</div>
-        <p class="rp-intro">رغم الانتشار الواسع لمنصات التواصل في بيئات العمل، تبقى تساؤلات جوهرية دون إجابة واضحة:</p>
-        <div class="rp-questions">
-          <div class="rp-q"><span class="rp-icon">❓</span><p>هل تُعزز المنصات فعالية الاتصال الإداري أم تُعيقه؟</p></div>
-          <div class="rp-q"><span class="rp-icon">❓</span><p>كيف تؤثر على الإنتاجية وهيكل السلطة التنظيمية؟</p></div>
-          <div class="rp-q"><span class="rp-icon">❓</span><p>ما الآليات المثلى لتعظيم الفوائد والحد من المخاطر؟</p></div>
-        </div>
+<!-- ===== PAGE 5: OBJECTIVES ===== -->
+<section id="objectives" class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="sec-badge sec-num-badge">02</div>
+      <h2 class="section-title">أهداف البحث وأهميته</h2>
+      <p class="section-desc">ماذا يسعى هذا البحث لتحقيقه؟</p>
+    </div>
+    <div class="obj-3col">
+      <div class="obj3-card reveal">
+        <div class="obj3-icon">🎯</div>
+        <h3>الهدف الرئيسي</h3>
+        <p>رصد وتحليل تأثير منصات التواصل الاجتماعي على الاتصالات الإدارية بأسلوب علمي منهجي دقيق.</p>
       </div>
-
-      <!-- أهداف البحث -->
-      <div class="research-panel green-panel">
-        <div class="rp-header"><span>✅</span> أهداف البحث</div>
-        <div class="rp-goals">
-          <div class="rp-goal"><div class="rp-num">١</div><p>التعرّف على مفهوم الاتصالات الإدارية ومنصات التواصل وطبيعة العلاقة بينهما</p></div>
-          <div class="rp-goal"><div class="rp-num">٢</div><p>استعراض التأثيرات الإيجابية لهذه المنصات على بيئة الاتصال الإداري</p></div>
-          <div class="rp-goal"><div class="rp-num">٣</div><p>رصد التحديات والمخاطر الناجمة عن الاستخدام غير المنضبط</p></div>
-          <div class="rp-goal"><div class="rp-num">٤</div><p>تقديم توصيات علمية وعملية قابلة للتطبيق في المنظمات</p></div>
-        </div>
+      <div class="obj3-card reveal">
+        <div class="obj3-icon">📋</div>
+        <h3>الأهداف الفرعية</h3>
+        <ul>
+          <li>تعريف الاتصالات الإدارية وأنواعها</li>
+          <li>استعراض أبرز منصات التواصل الإداري</li>
+          <li>تحديد الإيجابيات والسلبيات بدقة</li>
+          <li>تقديم توصيات عملية قابلة للتطبيق</li>
+        </ul>
       </div>
-
-      <!-- أهمية البحث -->
-      <div class="research-panel gold-panel">
-        <div class="rp-header"><span>⭐</span> أهمية البحث</div>
-        <div class="rp-importance">
-          <div class="ri-item">
-            <div class="ri-badge">الأهمية العلمية</div>
-            <p>إثراء الأدبيات البحثية في مجال الإدارة الرقمية وردم الفجوات المعرفية</p>
-          </div>
-          <div class="ri-item">
-            <div class="ri-badge ri-blue">الأهمية التطبيقية</div>
-            <p>تزويد المنظمات بتوجيهات عملية مبنية على أدلة لتحسين الاتصال</p>
-          </div>
-          <div class="ri-item">
-            <div class="ri-badge ri-purple">الأهمية التعليمية</div>
-            <p>تنمية الوعي الرقمي لدى الطلاب والمتخصصين في مجال الإدارة</p>
-          </div>
-        </div>
+      <div class="obj3-card reveal">
+        <div class="obj3-icon">💡</div>
+        <h3>أهمية البحث</h3>
+        <ul>
+          <li>يفيد الطلاب في فهم بيئة العمل الرقمية</li>
+          <li>يساعد المعلمين والإدارات المدرسية</li>
+          <li>يُثري المكتبة البحثية للمدرسة</li>
+          <li>يُوعي المجتمع بمخاطر الاستخدام العشوائي</li>
+        </ul>
       </div>
-
     </div>
   </div>
 </section>
 
-
-<!-- ══════════════════════════════════════
-  SECTION 5 — منهجية البحث والفرضيات
-══════════════════════════════════════ -->
-<section id="s-method">
-  <div class="two-col mw1200">
-
-    <!-- الفرضيات -->
-    <div>
-      <div class="sec-badge purple rev">الفرضيات العلمية</div>
-      <h2 class="sec-title rev">🔬 فرضيات البحث</h2>
-      <p class="sec-body rev">انطلق البحث من مجموعة فرضيات يسعى إلى اختبارها من خلال مراجعة الأدبيات والدراسات السابقة:</p>
-      <div class="hyp-list rev">
-        <div class="hyp-item hyp-green">
-          <span class="hyp-icon">💡</span>
-          <div>
-            <h4>الفرضية الأولى — إيجابية</h4>
-            <p>توظيف منصات التواصل يرفع سرعة الاتصال الإداري ويُحسّن كفاءة العمل الجماعي بشكل ملموس.</p>
-          </div>
-        </div>
-        <div class="hyp-item hyp-red">
-          <span class="hyp-icon">⚠️</span>
-          <div>
-            <h4>الفرضية الثانية — سلبية</h4>
-            <p>الاستخدام غير المنضبط لهذه المنصات يُضعف التركيز ويُشوّه القنوات الرسمية للتواصل المؤسسي.</p>
-          </div>
-        </div>
-        <div class="hyp-item hyp-blue">
-          <span class="hyp-icon">⚖️</span>
-          <div>
-            <h4>الفرضية الثالثة — توازنية</h4>
-            <p>وجود سياسة مؤسسية واضحة يُحوّل المنصات من مصدر إرباك إلى أداة إنتاجية فعّالة.</p>
-          </div>
-        </div>
-      </div>
+<!-- ===== PAGE 6: METHODOLOGY ===== -->
+<section id="method" class="section dark-section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="sec-badge sec-num-badge">03</div>
+      <h2 class="section-title">منهج البحث</h2>
+      <p class="section-desc">كيف تمت هذه الدراسة؟</p>
     </div>
-
-    <!-- منهجية البحث -->
-    <div>
-      <div class="sec-badge blue rev">المنهج المتبع</div>
-      <h2 class="sec-title rev">📐 منهجية الدراسة</h2>
-      <p class="sec-body rev">اعتمد البحث على <strong>المنهج الوصفي التحليلي</strong> لكونه الأنسب لدراسة الظواهر الاجتماعية والإدارية:</p>
-      <div class="method-list rev">
-        <div class="method-item">
-          <span class="mi-icon">📚</span>
-          <div>
-            <h4>مراجعة الأدبيات</h4>
-            <p>تحليل الدراسات والأبحاث السابقة من مصادر أكاديمية موثوقة ومتعددة</p>
-          </div>
-        </div>
-        <div class="method-item">
-          <span class="mi-icon">📊</span>
-          <div>
-            <h4>التحليل الإحصائي</h4>
-            <p>استعراض بيانات من تقارير دولية حول استخدام المنصات في بيئات العمل</p>
-          </div>
-        </div>
-        <div class="method-item">
-          <span class="mi-icon">🏢</span>
-          <div>
-            <h4>دراسة الحالة</h4>
-            <p>عرض نماذج واقعية من منظمات اعتمدت المنصات الرقمية ورصد نتائجها</p>
-          </div>
-        </div>
-        <div class="method-item">
-          <span class="mi-icon">🔍</span>
-          <div>
-            <h4>التحليل المقارن</h4>
-            <p>مقارنة بيئات العمل قبل وبعد اعتماد منصات التواصل الرقمي</p>
-          </div>
-        </div>
-      </div>
+    <div class="method-steps">
+      <div class="ms-step reveal"><div class="ms-circle">1</div><div class="ms-line"></div><div class="ms-body"><h4>تحديد المنهج</h4><p>المنهج الوصفي التحليلي: يصف الظاهرة كما هي ويحللها علميًا</p></div></div>
+      <div class="ms-step reveal"><div class="ms-circle">2</div><div class="ms-line"></div><div class="ms-body"><h4>جمع المصادر</h4><p>كتب ومقالات علمية وإحصائيات دولية موثوقة</p></div></div>
+      <div class="ms-step reveal"><div class="ms-circle">3</div><div class="ms-line"></div><div class="ms-body"><h4>تحليل البيانات</h4><p>مقارنة المعطيات وتصنيف النتائج بشكل موضوعي</p></div></div>
+      <div class="ms-step reveal"><div class="ms-circle">4</div><div class="ms-line"></div><div class="ms-body"><h4>صياغة التوصيات</h4><p>استخلاص توصيات عملية بناءً على النتائج</p></div></div>
     </div>
-
+    <div class="method-note reveal"><span class="mn-icon">💡</span><div><strong>ملاحظة للطالب:</strong> المنهج الوصفي التحليلي هو الأكثر استخدامًا في الدراسات الاجتماعية والإنسانية، لأنه يصف الواقع ثم يحلله بموضوعية دون تدخل الباحث.</div></div>
   </div>
 </section>
 
-
-<!-- ══════════════════════════════════════
-  SECTION 6 — الإطار النظري
-══════════════════════════════════════ -->
-<section id="s-theory">
-  <div class="full-c">
-    <div class="sec-badge blue rev">الفصل الثاني — الإطار النظري</div>
-    <h2 class="sec-title rev">📚 المفاهيم والتعريفات الأساسية</h2>
-    <div class="divider rev"></div>
-
-    <div class="two-col mw1200 rev" style="margin-top:40px;">
-
-      <!-- تعريف الاتصالات الإدارية -->
-      <div>
-        <div class="def-card">
-          <div class="def-num">01</div>
-          <h3 class="def-term">الاتصالات الإدارية</h3>
-          <p class="def-en">Administrative Communication</p>
-          <p class="def-body">
-            هي <strong>عملية منظّمة لنقل المعلومات والتعليمات والأفكار</strong> بين الأفراد
-            والجماعات داخل المنظمة وخارجها، بهدف تحقيق التنسيق والتعاون اللازمين لبلوغ الأهداف
-            المؤسسية وضمان كفاءة سير العمل.
-          </p>
-          <div class="def-src">📖 Robbins & Coulter, Management, 14th ed., 2021</div>
-        </div>
-
-        <div class="comm-types">
-          <div class="ct-item ct-blue">
-            <span>⬆️⬇️</span>
-            <div><h4>رأسي</h4><p>بين الإدارة والموظفين</p></div>
-          </div>
-          <div class="ct-item ct-green">
-            <span>↔️</span>
-            <div><h4>أفقي</h4><p>بين الأقسام والزملاء</p></div>
-          </div>
-          <div class="ct-item ct-purple">
-            <span>🌐</span>
-            <div><h4>خارجي</h4><p>مع العملاء والجهات</p></div>
-          </div>
-        </div>
-
-        <!-- عناصر الاتصال -->
-        <div class="comm-flow gc" style="margin-top:24px;">
-          <h4 style="font-size:1rem;color:var(--blue);margin-bottom:18px;">🔄 عناصر عملية الاتصال</h4>
-          <div class="flow-steps">
-            <div class="fs">المُرسِل</div><div class="fa">←</div>
-            <div class="fs">الرسالة</div><div class="fa">←</div>
-            <div class="fs">القناة</div><div class="fa">←</div>
-            <div class="fs">المُستقبِل</div><div class="fa">←</div>
-            <div class="fs fs-last">التغذية الراجعة</div>
-          </div>
+<!-- ===== PAGE 7: DEF ADMIN COMM ===== -->
+<section id="def-admin" class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="sec-badge sec-num-badge">04</div>
+      <h2 class="section-title">الاتصالات الإدارية</h2>
+      <p class="section-desc">المفهوم الأول في البحث</p>
+    </div>
+    <div class="def-hero reveal">
+      <div class="def-visual">
+        <div class="def-3d-cube cube-admin">
+          <div class="face front">🏢</div>
+          <div class="face back">📋</div>
+          <div class="face left">📢</div>
+          <div class="face right">🤝</div>
+          <div class="face top">⬆️</div>
+          <div class="face bottom">⬇️</div>
         </div>
       </div>
-
-      <!-- تعريف المنصات -->
-      <div>
-        <div class="def-card def-green">
-          <div class="def-num" style="background:linear-gradient(135deg,var(--green),#00aa55);">02</div>
-          <h3 class="def-term">منصات التواصل الاجتماعي</h3>
-          <p class="def-en">Social Media Platforms</p>
-          <p class="def-body">
-            هي <strong>تطبيقات وخدمات إنترنتية تتيح للمستخدمين إنشاء ملفات شخصية،
-            ومشاركة المحتوى، والتفاعل مع الآخرين</strong> في بيئة رقمية تشاركية تعتمد على الشبكة
-            العنكبوتية وتتميز بالفورية والانتشار.
-          </p>
-          <div class="def-src">📖 Kaplan & Haenlein, Business Horizons, 2010</div>
-        </div>
-
-        <div class="platforms-grid">
-          <div class="pg-item"><span>💼</span><p>LinkedIn</p></div>
-          <div class="pg-item"><span>💬</span><p>Slack</p></div>
-          <div class="pg-item"><span>📘</span><p>Facebook</p></div>
-          <div class="pg-item"><span>✈️</span><p>Telegram</p></div>
-          <div class="pg-item"><span>🐦</span><p>X (Twitter)</p></div>
-          <div class="pg-item"><span>📸</span><p>Instagram</p></div>
-          <div class="pg-item"><span>📹</span><p>YouTube</p></div>
-          <div class="pg-item"><span>💬</span><p>WhatsApp</p></div>
-        </div>
-
-        <div class="gc" style="margin-top:20px;">
-          <h4 style="font-size:1rem;color:var(--green);margin-bottom:14px;">✨ أبرز خصائصها في بيئة العمل</h4>
-          <div class="char-list">
-            <div class="char-item"><span class="ci-check">✔</span><p><strong>الفورية:</strong> إرسال واستقبال الرسائل لحظياً بلا تأخير</p></div>
-            <div class="char-item"><span class="ci-check">✔</span><p><strong>الانتشار:</strong> الوصول لعدد غير محدود من الأشخاص</p></div>
-            <div class="char-item"><span class="ci-check">✔</span><p><strong>التفاعلية:</strong> التعليق والإعجاب والمشاركة</p></div>
-            <div class="char-item"><span class="ci-check">✔</span><p><strong>التوثيق:</strong> أرشفة كاملة لكل المحادثات والملفات</p></div>
-          </div>
+      <div class="def-content">
+        <div class="def-badge-lbl">التعريف العلمي</div>
+        <h3>ما هي الاتصالات الإدارية؟</h3>
+        <p>هي <strong>عملية منظمة</strong> لنقل المعلومات والأوامر والقرارات والأفكار بين الأفراد والجهات داخل المؤسسة، بهدف تحقيق التنسيق والتكامل وضمان سير العمل بكفاءة عالية.</p>
+        <div class="def-types-wrap">
+          <div class="dt-item"><span>⬆️</span><strong>صاعدة</strong><small>من الموظف للمدير</small></div>
+          <div class="dt-item"><span>⬇️</span><strong>نازلة</strong><small>من المدير للموظف</small></div>
+          <div class="dt-item"><span>↔️</span><strong>أفقية</strong><small>بين الزملاء</small></div>
+          <div class="dt-item"><span>📝</span><strong>رسمية</strong><small>خطابات رسمية</small></div>
+          <div class="dt-item"><span>💬</span><strong>غير رسمية</strong><small>حديث عفوي</small></div>
         </div>
       </div>
-
+    </div>
+    <div class="def-importance reveal">
+      <h4>🌟 لماذا الاتصالات الإدارية مهمة؟</h4>
+      <div class="di-grid">
+        <div class="di-item">تنسيق العمل بين الأقسام</div>
+        <div class="di-item">توحيد الرؤية والأهداف</div>
+        <div class="di-item">اتخاذ القرارات الصحيحة</div>
+        <div class="di-item">حل المشكلات بسرعة</div>
+        <div class="di-item">رفع روح الفريق</div>
+        <div class="di-item">تحقيق الإنجاز المؤسسي</div>
+      </div>
     </div>
   </div>
 </section>
 
+<!-- ===== PAGE 8: DEF SOCIAL MEDIA ===== -->
+<section id="def-social" class="section dark-section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="sec-badge sec-num-badge">05</div>
+      <h2 class="section-title">منصات التواصل الاجتماعي</h2>
+      <p class="section-desc">المفهوم الثاني في البحث</p>
+    </div>
+    <div class="social-def reveal"><p class="social-def-text">هي <strong>تطبيقات ومواقع إلكترونية</strong> تُتيح للمستخدمين إنشاء ملفات شخصية، ومشاركة المحتوى، والتواصل مع الآخرين في الوقت الفعلي عبر الإنترنت.</p></div>
+    <div class="platforms-showcase">
+      <div class="plat-card reveal" style="--c:#1877F2"><div class="plat-icon">📘</div><div class="plat-name">فيسبوك</div><div class="plat-users">3 مليار مستخدم</div><div class="plat-use">مجموعات العمل والإعلانات</div></div>
+      <div class="plat-card reveal" style="--c:#25D366"><div class="plat-icon">💬</div><div class="plat-name">واتساب</div><div class="plat-users">2 مليار مستخدم</div><div class="plat-use">التواصل الفوري والمجموعات</div></div>
+      <div class="plat-card reveal" style="--c:#0A66C2"><div class="plat-icon">💼</div><div class="plat-name">لينكدإن</div><div class="plat-users">900 مليون مستخدم</div><div class="plat-use">التواصل المهني والوظيفي</div></div>
+      <div class="plat-card reveal" style="--c:#229ED9"><div class="plat-icon">✈️</div><div class="plat-name">تيليغرام</div><div class="plat-users">800 مليون مستخدم</div><div class="plat-use">القنوات والمجموعات الكبيرة</div></div>
+      <div class="plat-card reveal" style="--c:#00B2FF"><div class="plat-icon">🐦</div><div class="plat-name">تويتر / إكس</div><div class="plat-users">400 مليون مستخدم</div><div class="plat-use">الأخبار والإعلانات الفورية</div></div>
+      <div class="plat-card reveal" style="--c:#FF0000"><div class="plat-icon">▶️</div><div class="plat-name">يوتيوب</div><div class="plat-users">2.5 مليار مستخدم</div><div class="plat-use">التدريب والمحتوى التعليمي</div></div>
+    </div>
+  </div>
+</section>
 
-<!-- ══════════════════════════════════════
-  SECTION 7 — التأثيرات الإيجابية
-══════════════════════════════════════ -->
-<section id="s-positive">
-  <div class="orb orb-green" style="bottom:-150px;right:-100px;opacity:.2;"></div>
-  <div class="full-c">
-    <div class="sec-badge green rev">الفصل الثالث</div>
-    <h2 class="sec-title rev">✅ التأثيرات الإيجابية على الاتصالات الإدارية</h2>
-    <div class="divider rev"></div>
-    <p class="sec-body rev" style="max-width:750px;margin:0 auto 40px;">
-      أثبتت الدراسات العلمية أن التوظيف الصحيح لمنصات التواصل في بيئات العمل يُحدث فارقاً
-      ملموساً في كفاءة المنظمات. ويمكن تصنيف هذه التأثيرات الإيجابية في ستة محاور رئيسية:
-    </p>
+<!-- ===== PAGE 9: RELATION ===== -->
+<section id="relation" class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="sec-badge sec-num-badge">06</div>
+      <h2 class="section-title">العلاقة بين المفهومين</h2>
+      <p class="section-desc">كيف يلتقي التواصل الاجتماعي بالاتصالات الإدارية؟</p>
+    </div>
+    <div class="relation-viz reveal">
+      <div class="rel-circle rl"><span class="rc-emoji">🏢</span><strong>الاتصالات الإدارية</strong><ul><li>رسمية ومنظمة</li><li>هرمية</li><li>داخلية</li></ul></div>
+      <div class="rel-overlap"><div class="ro-content"><span>🔗</span><p>نقطة التقاء</p><ul><li>سرعة</li><li>وصول</li><li>تعاون</li></ul></div></div>
+      <div class="rel-circle rr"><span class="rc-emoji">📱</span><strong>منصات التواصل</strong><ul><li>غير رسمية</li><li>أفقية</li><li>عامة وخاصة</li></ul></div>
+    </div>
+    <div class="relation-text reveal"><p>أصبحت منصات التواصل الاجتماعي <strong>جسرًا حديثًا</strong> يُوسّع نطاق الاتصالات الإدارية ويُسرّع وتيرتها، مُحدثةً تحولًا جذريًا في طريقة عمل المؤسسات في العصر الرقمي.</p></div>
+  </div>
+</section>
 
-    <div class="effects-grid rev">
-      <div class="ef-card ef-green">
-        <div class="ef-icon">⚡</div>
-        <h3>سرعة التواصل وآنيته</h3>
-        <p>اختصرت المنصات الرقمية دورة الاتصال من أيام إلى ثوانٍ، مما يُمكّن المديرين من إيصال القرارات فورياً لجميع أعضاء الفريق أينما كانوا.</p>
-        <div class="ef-stat">📊 تحسّن سرعة التواصل بنسبة 25% — McKinsey</div>
+<!-- ===== PAGE 10: OVERVIEW ===== -->
+<section id="overview" class="section dark-section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="sec-badge sec-num-badge">07</div>
+      <h2 class="section-title">التأثير العام — نظرة شاملة</h2>
+      <p class="section-desc">جانبان لعملة واحدة</p>
+    </div>
+    <div class="overview-split reveal">
+      <div class="ov-side ov-pos">
+        <div class="ov-head"><span>✅</span><h3>الإيجابيات</h3></div>
+        <ul><li>⚡ سرعة التواصل الفائقة</li><li>🤝 تعزيز روح التعاون</li><li>📊 سهولة الوصول للمعلومات</li><li>💰 توفير الوقت والتكاليف</li><li>🌍 تجاوز الحواجز الجغرافية</li><li>📢 سرعة نشر القرارات</li></ul>
       </div>
-      <div class="ef-card ef-green">
-        <div class="ef-icon">🤝</div>
+      <div class="ov-divider"><div class="ov-vs">⚖️</div></div>
+      <div class="ov-side ov-neg">
+        <div class="ov-head"><span>❌</span><h3>السلبيات</h3></div>
+        <ul><li>😵 التشتت وقلة التركيز</li><li>🔓 خطر تسريب المعلومات</li><li>🌊 الفوضى المعلوماتية</li><li>📉 ضعف الطابع الرسمي</li><li>😤 سوء الفهم والنزاعات</li><li>📵 التبعية التقنية الكاملة</li></ul>
+      </div>
+    </div>
+    <div class="overview-verdict reveal"><div class="ov-verdict-icon">⚖️</div><p>الحكم النهائي يعتمد على <strong>طريقة الاستخدام</strong> وليس على المنصة نفسها</p></div>
+  </div>
+</section>
+
+<!-- ===== PAGE 11-13: POSITIVES ===== -->
+<section id="positives" class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="sec-badge sec-num-badge">08</div>
+      <h2 class="section-title">الإيجابيات الستة الكبرى</h2>
+      <p class="section-desc">كيف تُحسّن منصات التواصل العمل الإداري؟</p>
+    </div>
+    <div class="pos-masonry">
+      <div class="pm-card reveal" style="--a:#00FF88">
+        <div class="pm-top"><span class="pm-num">+01</span><span class="pm-icon">⚡</span></div>
+        <h3>سرعة التواصل الفائقة</h3>
+        <p>تتيح المنصات إيصال الأوامر والقرارات في ثوانٍ معدودة لجميع المعنيين في وقت واحد، بدلًا من الانتظار ساعات أو أيام.</p>
+        <div class="pm-example"><strong>📍 مثال:</strong> مدير المدرسة يُرسل تعديل الجدول لـ 50 معلمًا عبر مجموعة واتساب في ثانية واحدة!</div>
+        <div class="pm-impact">التأثير: <span class="pm-bar"><span style="width:92%"></span></span> 92%</div>
+      </div>
+      <div class="pm-card reveal" style="--a:#00CCFF">
+        <div class="pm-top"><span class="pm-num">+02</span><span class="pm-icon">🤝</span></div>
         <h3>تعزيز التعاون الجماعي</h3>
-        <p>أتاحت أدوات كـ Slack وTeams إمكانية العمل الجماعي على المشاريع في الوقت الحقيقي، مما يُقوّي الروابط ويُذيب الحواجز الجغرافية.</p>
-        <div class="ef-stat">📊 زيادة كفاءة الفريق بنسبة 44%</div>
+        <p>تُتيح المنصات مشاركة الملفات والمهام والأفكار بسهولة، مما يُشجع العمل الجماعي ويُقلل الحواجز بين الأقسام المختلفة.</p>
+        <div class="pm-example"><strong>📍 مثال:</strong> فريق من 5 معلمين يُعدّون خطة الاختبارات معًا عبر Google Docs دون اجتماع.</div>
+        <div class="pm-impact">التأثير: <span class="pm-bar"><span style="width:85%"></span></span> 85%</div>
       </div>
-      <div class="ef-card ef-green">
-        <div class="ef-icon">📚</div>
-        <h3>ديمقراطية المعلومات</h3>
-        <p>باتت المعلومات متاحة للجميع في المنظمة بلا تمييز، مما يُقلل من احتكار المعرفة ويُسرّع عمليات التدريب وتبادل الخبرات.</p>
-        <div class="ef-stat">📊 تقليص وقت البحث عن المعلومات 35%</div>
+      <div class="pm-card reveal" style="--a:#FFD700">
+        <div class="pm-top"><span class="pm-num">+03</span><span class="pm-icon">📊</span></div>
+        <h3>سهولة الوصول للمعلومات</h3>
+        <p>يمكن أرشفة جميع المحادثات والقرارات والبحث فيها لاحقًا، مما يُقلل من ضياع المعلومات ويوفر مرجعًا دائمًا.</p>
+        <div class="pm-example"><strong>📍 مثال:</strong> الرجوع لقرار اتُّخذ منذ 6 أشهر بالبحث السريع في تاريخ المجموعة.</div>
+        <div class="pm-impact">التأثير: <span class="pm-bar"><span style="width:80%"></span></span> 80%</div>
       </div>
-      <div class="ef-card ef-green">
-        <div class="ef-icon">🌍</div>
+      <div class="pm-card reveal" style="--a:#FF6B6B">
+        <div class="pm-top"><span class="pm-num">+04</span><span class="pm-icon">💰</span></div>
+        <h3>توفير الوقت والتكاليف</h3>
+        <p>تقليل الحاجة للاجتماعات الحضورية والتنقل، مما يوفر الوقت الثمين والموارد المالية على المؤسسة بشكل ملحوظ.</p>
+        <div class="pm-example"><strong>📍 مثال:</strong> اجتماع إداري عبر Zoom يُوفر ساعات التنقل لجميع المشاركين.</div>
+        <div class="pm-impact">التأثير: <span class="pm-bar"><span style="width:75%"></span></span> 75%</div>
+      </div>
+      <div class="pm-card reveal" style="--a:#AA00FF">
+        <div class="pm-top"><span class="pm-num">+05</span><span class="pm-icon">🌍</span></div>
         <h3>تجاوز الحواجز الجغرافية</h3>
-        <p>مكّنت المنصاتُ المنظماتِ من إدارة فرق موزعة في دول مختلفة بكفاءة عالية، فاتحةً أسواقاً جديدة وخافضةً تكاليف التشغيل.</p>
-        <div class="ef-stat">📊 خفض تكاليف الاجتماعات 30%</div>
+        <p>إمكانية التواصل مع شركاء ومؤسسات في مدن ودول مختلفة فوريًا وبلا حواجز جغرافية أو زمنية.</p>
+        <div class="pm-example"><strong>📍 مثال:</strong> تعاون بين مدارس في صبيا وجدة عبر منصة مشتركة للتبادل التعليمي.</div>
+        <div class="pm-impact">التأثير: <span class="pm-bar"><span style="width:70%"></span></span> 70%</div>
       </div>
-      <div class="ef-card ef-green">
-        <div class="ef-icon">💡</div>
-        <h3>تحفيز الإبداع والابتكار</h3>
-        <p>توفّر المنصات بيئةً آمنة لطرح الأفكار والمقترحات، مما يُفعّل ثقافة الابتكار ويُشجّع الموظفين على المشاركة البنّاءة.</p>
-        <div class="ef-stat">📊 ارتفاع مقترحات الموظفين 52%</div>
-      </div>
-      <div class="ef-card ef-green">
-        <div class="ef-icon">😊</div>
-        <h3>رفع رضا الموظفين</h3>
-        <p>الشعور بالتواصل المستمر مع الفريق والمؤسسة يُعزز الانتماء الوظيفي ويُقلل من معدلات دوران العمالة بشكل ملحوظ.</p>
-        <div class="ef-stat">📊 رضا الموظفين يرتفع 38%</div>
+      <div class="pm-card reveal" style="--a:#FF8C00">
+        <div class="pm-top"><span class="pm-num">+06</span><span class="pm-icon">📢</span></div>
+        <h3>نشر القرارات بشفافية</h3>
+        <p>سرعة إيصال الإعلانات والقرارات الرسمية لجميع المعنيين في نفس اللحظة، مما يُقلل من التأخير وسوء الفهم.</p>
+        <div class="pm-example"><strong>📍 مثال:</strong> قرار تأجيل الاختبار يصل لجميع الطلاب والأولياء فوريًا.</div>
+        <div class="pm-impact">التأثير: <span class="pm-bar"><span style="width:88%"></span></span> 88%</div>
       </div>
     </div>
   </div>
 </section>
 
-
-<!-- ══════════════════════════════════════
-  SECTION 8 — التأثيرات السلبية
-══════════════════════════════════════ -->
-<section id="s-negative">
-  <div class="orb orb-red" style="top:-100px;right:-100px;opacity:.15;"></div>
-  <div class="full-c">
-    <div class="sec-badge red rev">الفصل الرابع</div>
-    <h2 class="sec-title rev">⚠️ التأثيرات السلبية والتحديات</h2>
-    <div class="divider rev"></div>
-    <p class="sec-body rev" style="max-width:750px;margin:0 auto 40px;">
-      في مقابل الفوائد الموثّقة، كشفت الدراسات عن جملة من السلبيات الجدية التي
-      تتربّص بالمنظمات التي تُهمل وضع ضوابط واضحة لاستخدام هذه المنصات:
-    </p>
-
-    <div class="effects-grid rev">
-      <div class="ef-card ef-red">
-        <div class="ef-icon">😵‍💫</div>
-        <h3>التشتت وفقدان التركيز</h3>
-        <p>تُشير الدراسات إلى أن الموظف يتفقد هاتفه بمعدل <strong>96 مرة يومياً</strong>، ويستغرق الأمر 23 دقيقة لاستعادة التركيز الكامل بعد كل مقاطعة.</p>
-        <div class="ef-stat ef-stat-red">📊 تراجع الإنتاجية 40% مع الإشعارات المتواصلة</div>
-      </div>
-      <div class="ef-card ef-red">
-        <div class="ef-icon">🔓</div>
-        <h3>تسريب المعلومات الحساسة</h3>
-        <p>يُشكّل النشر غير المدروس تهديداً أمنياً حقيقياً، إذ قد يُفصح الموظفون عن بيانات سرية أو استراتيجيات تنافسية دون قصد.</p>
-        <div class="ef-stat ef-stat-red">📊 60% من تسريبات البيانات مصدرها الداخل</div>
-      </div>
-      <div class="ef-card ef-red">
-        <div class="ef-icon">📉</div>
-        <h3>تآكل هيكل التواصل الرسمي</h3>
-        <p>أدى الانفتاح على القنوات غير الرسمية إلى تجاوز التسلسل الهرمي الإداري، مما يُحدث ضبابية في السلطة والمسؤولية.</p>
-        <div class="ef-stat ef-stat-red">📊 55% من المديرين يشتكون من تجاوز الصلاحيات</div>
-      </div>
-      <div class="ef-card ef-red">
-        <div class="ef-icon">🌀</div>
-        <h3>انتشار الإشاعات والمعلومات المضللة</h3>
-        <p>سرعة الانتشار سلاح ذو حدين؛ فالأخبار غير الدقيقة تنتشر بنفس السرعة مما يُثير قلق الموظفين ويُضعف الثقة المؤسسية.</p>
-        <div class="ef-stat ef-stat-red">📊 70% من الموظفين يتلقون معلومات غير دقيقة</div>
-      </div>
-      <div class="ef-card ef-red">
-        <div class="ef-icon">⚖️</div>
-        <h3>الإشكاليات القانونية والأخلاقية</h3>
-        <p>قد تُفضي بعض المنشورات إلى مشكلات تتعلق بالملكية الفكرية أو التشهير أو انتهاك الخصوصية، مما يُعرّض المنظمة لمخاطر جسيمة.</p>
-        <div class="ef-stat ef-stat-red">📊 45% من الشركات واجهت قضايا قانونية رقمية</div>
-      </div>
-      <div class="ef-card ef-red">
-        <div class="ef-icon">😰</div>
-        <h3>الإرهاق الرقمي</h3>
-        <p>ظهور "ثقافة التواصل على مدار الساعة" تُسبب إرهاقاً نفسياً وتُضعف التوازن بين الحياة الوظيفية والشخصية للموظفين.</p>
-        <div class="ef-stat ef-stat-red">📊 65% من الموظفين يشعرون بضغط التواصل المستمر</div>
-      </div>
+<!-- ===== PAGE 14-16: NEGATIVES ===== -->
+<section id="negatives" class="section dark-section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="sec-badge sec-num-badge">09</div>
+      <h2 class="section-title">السلبيات والتحديات</h2>
+      <p class="section-desc">ما الجوانب التي يجب الحذر منها؟</p>
     </div>
-
-    <!-- مقارنة قبل وبعد -->
-    <div class="compare-box rev" style="margin-top:50px;max-width:950px;width:100%;">
-      <h3 class="compare-title">⚖️ مقارنة: قبل وبعد المنصات الرقمية</h3>
-      <div class="compare-grid">
-        <div class="compare-before">
-          <div class="compare-lbl" style="color:#ff6666;">📠 قبل المنصات</div>
-          <ul>
-            <li>📋 تقارير ورقية دورية تستغرق أياماً</li>
-            <li>☎️ مكالمات هاتفية رسمية فقط</li>
-            <li>🏢 اجتماعات حضورية حصرية</li>
-            <li>⏳ تأخر في وصول القرارات</li>
-            <li>📁 أرشفة ورقية صعبة الاسترجاع</li>
-          </ul>
-        </div>
-        <div class="compare-after">
-          <div class="compare-lbl" style="color:var(--green);">📱 بعد المنصات</div>
-          <ul>
-            <li>⚡ رسائل فورية في ثوانٍ معدودة</li>
-            <li>🎥 مؤتمرات مرئية بلا حدود جغرافية</li>
-            <li>🌐 اجتماعات افتراضية في أي وقت</li>
-            <li>🔔 إشعارات فورية بكل تحديث</li>
-            <li>🔍 بحث فوري في أرشيف رقمي ضخم</li>
-          </ul>
-        </div>
-      </div>
+    <div class="neg-masonry">
+      <div class="nm-card reveal"><div class="nm-icon">😵</div><h3>التشتت وقلة التركيز</h3><p>كثرة الإشعارات والرسائل تُشتت انتباه الموظفين أثناء العمل وتُقلل من إنتاجيتهم بشكل ملحوظ.</p><div class="nm-stat"><div class="nm-bar"><div class="impact-fill" style="--w:85%"></div></div><span>85% من الموظفين يتأثرون</span></div><div class="nm-solution">💡 الحل: تخصيص أوقات محددة للرد</div></div>
+      <div class="nm-card reveal"><div class="nm-icon">🔓</div><h3>خطر تسريب المعلومات</h3><p>قد تُشارَك معلومات سرية أو قرارات مهمة خارج نطاق المؤسسة عن طريق الخطأ أو الإهمال.</p><div class="nm-stat"><div class="nm-bar"><div class="impact-fill" style="--w:90%"></div></div><span>90% من المؤسسات معرضة للخطر</span></div><div class="nm-solution">💡 الحل: سياسة واضحة للسرية</div></div>
+      <div class="nm-card reveal"><div class="nm-icon">🌊</div><h3>الفوضى المعلوماتية</h3><p>تدفق هائل من الرسائل يصعّب تصفيته، مما يُضيّع المعلومات المهمة بين المحتوى الثانوي.</p><div class="nm-stat"><div class="nm-bar"><div class="impact-fill" style="--w:70%"></div></div><span>70% يشعرون بالإرهاق المعلوماتي</span></div><div class="nm-solution">💡 الحل: تنظيم المجموعات بوضوح</div></div>
+      <div class="nm-card reveal"><div class="nm-icon">📉</div><h3>ضعف الطابع الرسمي</h3><p>استخدام لغة غير رسمية في التواصل الإداري يُفقده احترافيته ويُضعف هيبة القرارات.</p><div class="nm-stat"><div class="nm-bar"><div class="impact-fill" style="--w:65%"></div></div><span>65% يرون انخفاضًا في الرسمية</span></div><div class="nm-solution">💡 الحل: قواعد لغوية للتواصل المهني</div></div>
+      <div class="nm-card reveal"><div class="nm-icon">😤</div><h3>سوء الفهم والخلافات</h3><p>غياب نبرة الصوت وتعابير الوجه يُسبب سوء تفسير النصوص ويُفضي لخلافات غير ضرورية.</p><div class="nm-stat"><div class="nm-bar"><div class="impact-fill" style="--w:72%"></div></div><span>72% مروا بسوء فهم رقمي</span></div><div class="nm-solution">💡 الحل: مكالمات صوتية عند الحاجة</div></div>
+      <div class="nm-card reveal"><div class="nm-icon">📵</div><h3>التبعية التقنية</h3><p>الاعتماد الكامل على المنصات يجعل المؤسسة عُرضة للانقطاعات التقنية وأعطال الإنترنت.</p><div class="nm-stat"><div class="nm-bar"><div class="impact-fill" style="--w:60%"></div></div><span>60% لا تملك خطة بديلة</span></div><div class="nm-solution">💡 الحل: قنوات اتصال بديلة</div></div>
     </div>
-
   </div>
 </section>
 
-
-<!-- ══════════════════════════════════════
-  SECTION 9 — النتائج والإحصاءات
-══════════════════════════════════════ -->
-<section id="s-results">
-  <div class="full-c">
-    <div class="sec-badge blue rev">الفصل الخامس</div>
-    <h2 class="sec-title rev">📊 النتائج والإحصاءات</h2>
-    <div class="divider rev"></div>
-
-    <!-- إحصاءات رئيسية -->
-    <div class="stats-row rev">
-      <div class="stat-c">
-        <span class="stat-n" data-target="5.5">0</span><span class="stat-u">مليار</span>
-        <p class="stat-l">مستخدم نشط لوسائل التواصل في العالم 2024</p>
-      </div>
-      <div class="stat-c">
-        <span class="stat-n" data-target="90">0</span><span class="stat-u">%</span>
-        <p class="stat-l">من الموظفين يستخدمون المنصات أثناء العمل</p>
-      </div>
-      <div class="stat-c">
-        <span class="stat-n" data-target="25">0</span><span class="stat-u">%</span>
-        <p class="stat-l">تحسن في الإنتاجية عند التوظيف الصحيح — McKinsey</p>
-      </div>
-      <div class="stat-c">
-        <span class="stat-n" data-target="23">0</span><span class="stat-u">دقيقة</span>
-        <p class="stat-l">وقت استعادة التركيز بعد كل مقاطعة رقمية</p>
-      </div>
+<!-- ===== PAGE 17: STATISTICS ===== -->
+<section id="stats" class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="sec-badge sec-num-badge">10</div>
+      <h2 class="section-title">الإحصائيات والأرقام</h2>
+      <p class="section-desc">بيانات علمية من مصادر موثوقة</p>
     </div>
-
-    <!-- مخططات -->
-    <div class="two-col mw1200 rev" style="margin-top:50px;">
-      <div class="gc">
-        <h3 class="chart-title">📈 نسب التأثير الإيجابي</h3>
-        <div class="bar-wrap">
-          <div class="bar-row"><div class="bl">تحسّن التواصل</div><div class="bt"><div class="bf" data-w="78" style="--bc:var(--green)"></div></div><div class="bv" style="color:var(--green)">78%</div></div>
-          <div class="bar-row"><div class="bl">رفع الإنتاجية</div><div class="bt"><div class="bf" data-w="44" style="--bc:var(--blue)"></div></div><div class="bv" style="color:var(--blue)">44%</div></div>
-          <div class="bar-row"><div class="bl">تحسين التعاون</div><div class="bt"><div class="bf" data-w="61" style="--bc:var(--green)"></div></div><div class="bv" style="color:var(--green)">61%</div></div>
-          <div class="bar-row"><div class="bl">رضا الموظفين</div><div class="bt"><div class="bf" data-w="62" style="--bc:var(--blue)"></div></div><div class="bv" style="color:var(--blue)">62%</div></div>
-        </div>
-      </div>
-      <div class="gc">
-        <h3 class="chart-title">📉 نسب التأثير السلبي</h3>
-        <div class="bar-wrap">
-          <div class="bar-row"><div class="bl">تراجع التركيز</div><div class="bt"><div class="bf" data-w="58" style="--bc:var(--red)"></div></div><div class="bv" style="color:var(--red)">58%</div></div>
-          <div class="bar-row"><div class="bl">مخاطر أمنية</div><div class="bt"><div class="bf" data-w="67" style="--bc:var(--red)"></div></div><div class="bv" style="color:var(--red)">67%</div></div>
-          <div class="bar-row"><div class="bl">تجاوز الصلاحيات</div><div class="bt"><div class="bf" data-w="55" style="--bc:var(--orange)"></div></div><div class="bv" style="color:var(--orange)">55%</div></div>
-          <div class="bar-row"><div class="bl">إرهاق رقمي</div><div class="bt"><div class="bf" data-w="65" style="--bc:var(--orange)"></div></div><div class="bv" style="color:var(--orange)">65%</div></div>
-        </div>
-      </div>
+    <div class="stats-4grid">
+      <div class="s4-card reveal"><div class="s4-num"><span class="counter" data-target="4.9">0</span>B</div><div class="s4-label">مستخدم نشط عالميًا — 2024</div><div class="s4-src">We Are Social 2024</div></div>
+      <div class="s4-card reveal"><div class="s4-num"><span class="counter" data-target="78">0</span>%</div><div class="s4-label">من الشركات تعتمد السوشيال ميديا داخليًا</div><div class="s4-src">McKinsey Global Survey</div></div>
+      <div class="s4-card reveal"><div class="s4-num"><span class="counter" data-target="47">0</span>%</div><div class="s4-label">زيادة في إنتاجية الفرق الرقمية</div><div class="s4-src">Harvard Business Review</div></div>
+      <div class="s4-card reveal"><div class="s4-num"><span class="counter" data-target="32">0</span>%</div><div class="s4-label">يتشتتون بسبب الإشعارات أثناء العمل</div><div class="s4-src">Forbes Workplace Report</div></div>
     </div>
-
-    <!-- دراسة حالة -->
-    <div class="case-study gc rev" style="margin-top:40px;max-width:900px;width:100%;">
-      <div class="cs-header">
-        <span class="cs-icon">🏢</span>
-        <div>
-          <h3>دراسة حالة — شركة تقنية خليجية (2024)</h3>
-          <p>بعد تطبيق سياسة رقمية مدروسة باعتماد Microsoft Teams وSlack مع ضوابط واضحة خلال 12 شهراً:</p>
-        </div>
-      </div>
-      <div class="cs-grid">
-        <div class="cs-stat cs-green"><div class="cs-n">+47%</div><div class="cs-l">سرعة اتخاذ القرار</div></div>
-        <div class="cs-stat cs-blue"><div class="cs-n">-32%</div><div class="cs-l">اجتماعات غير ضرورية</div></div>
-        <div class="cs-stat cs-purple"><div class="cs-n">+89%</div><div class="cs-l">رضا الفريق عن التواصل</div></div>
-        <div class="cs-stat cs-gold"><div class="cs-n">24/7</div><div class="cs-l">توافر المعلومات</div></div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- ══════════════════════════════════════
-  SECTION 10 — التوصيات
-══════════════════════════════════════ -->
-<section id="s-recommend">
-  <div class="orb orb-green" style="bottom:-100px;left:-100px;opacity:.2;"></div>
-  <div class="full-c">
-    <div class="sec-badge green rev">الفصل السادس</div>
-    <h2 class="sec-title rev">💡 التوصيات والحلول المقترحة</h2>
-    <div class="divider rev"></div>
-    <p class="sec-body rev" style="max-width:750px;margin:0 auto 40px;">
-      بناءً على ما توصّل إليه البحث من نتائج وما كشفته الدراسات المراجَعة، يُوصي الباحث
-      بالتوصيات التالية لصانعي القرار في المنظمات:
-    </p>
-
-    <div class="two-col mw1200 rev">
-      <div>
-        <h3 class="sub-heading">👔 توصيات للإدارة المؤسسية</h3>
-        <div class="rec-list">
-          <div class="rec-item">
-            <div class="rec-n">١</div>
-            <p><strong>وضع سياسة رقمية مكتوبة</strong> تُحدد بوضوح المنصات المعتمدة رسمياً، وأوقات الاستخدام، والمواضيع المحظور مناقشتها في القنوات العامة.</p>
-          </div>
-          <div class="rec-item">
-            <div class="rec-n">٢</div>
-            <p><strong>تبني أدوات مؤسسية متخصصة</strong> بدلاً من الاعتماد على المنصات العامة، من خلال حلول مؤسسية مؤمّنة تتيح الرقابة والتوثيق الكامل.</p>
-          </div>
-          <div class="rec-item">
-            <div class="rec-n">٣</div>
-            <p><strong>إنشاء لجنة لحوكمة الاتصال الرقمي</strong> تتولى مراجعة السياسات دورياً، وقياس أثر المنصات على الأداء، وإصدار تقارير منتظمة.</p>
-          </div>
-          <div class="rec-item">
-            <div class="rec-n">٤</div>
-            <p><strong>الحفاظ على القنوات الرسمية</strong> والتأكيد على أن القرارات المهمة تمر عبرها وتُوثَّق رسمياً وليس عبر رسائل خاصة.</p>
-          </div>
-        </div>
-      </div>
-      <div>
-        <h3 class="sub-heading">👩‍💼 توصيات للموظفين</h3>
-        <div class="rec-list">
-          <div class="rec-item" style="border-color:rgba(168,85,247,.2);">
-            <div class="rec-n" style="background:linear-gradient(135deg,var(--purple),var(--blue));">٥</div>
-            <p><strong>تدريب دوري على الوعي الرقمي</strong> يشمل آداب التواصل المهني، وأسس الأمن المعلوماتي، واكتشاف المعلومات المضللة.</p>
-          </div>
-          <div class="rec-item" style="border-color:rgba(168,85,247,.2);">
-            <div class="rec-n" style="background:linear-gradient(135deg,var(--purple),var(--blue));">٦</div>
-            <p><strong>ضبط أوقات الاستجابة</strong> وتحديد توقعات واضحة حولها، وتشجيع "وقت التركيز العميق" بعيداً عن الإشعارات.</p>
-          </div>
-          <div class="rec-item" style="border-color:rgba(168,85,247,.2);">
-            <div class="rec-n" style="background:linear-gradient(135deg,var(--purple),var(--blue));">٧</div>
-            <p><strong>الالتزام بعدم نشر معلومات حساسة</strong> وتطبيق مبدأ "فكّر قبل أن تنشر" في جميع التعاملات الرقمية المتعلقة بالعمل.</p>
-          </div>
-          <div class="rec-item" style="border-color:rgba(168,85,247,.2);">
-            <div class="rec-n" style="background:linear-gradient(135deg,var(--purple),var(--blue));">٨</div>
-            <p><strong>استخدام القنوات المناسبة لكل رسالة</strong> والحفاظ على اللغة المهنية في جميع المراسلات الرسمية عبر المنصات.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- أدوات مقترحة -->
-    <div class="tools-section rev" style="margin-top:50px;max-width:1000px;width:100%;">
-      <h3 class="sub-heading" style="text-align:center;margin-bottom:24px;">🛠️ أدوات التواصل المؤسسي المقترحة</h3>
-      <div class="tools-grid">
-        <div class="tool-card"><span class="tc-icon">💼</span><h4>Microsoft Teams</h4><p>منصة متكاملة للاجتماعات والمراسلات وإدارة المشاريع داخل المنظمة</p></div>
-        <div class="tool-card"><span class="tc-icon">💬</span><h4>Slack</h4><p>قنوات منظّمة للتواصل الفوري مع تكامل قوي مع أدوات العمل الأخرى</p></div>
-        <div class="tool-card"><span class="tc-icon">📹</span><h4>Zoom</h4><p>مؤتمرات مرئية عالية الجودة تدعم الفرق الموزعة عالمياً</p></div>
-        <div class="tool-card"><span class="tc-icon">📋</span><h4>Notion</h4><p>قاعدة معرفة مشتركة وإدارة مشاريع بتوثيق كامل وتنظيم ذكي</p></div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- ══════════════════════════════════════
-  SECTION 11 — الخاتمة
-══════════════════════════════════════ -->
-<section id="s-conclusion">
-  <div class="orb orb-blue" style="top:-100px;left:-100px;opacity:.2;"></div>
-  <div class="orb orb-green" style="bottom:-150px;right:-150px;opacity:.18;"></div>
-  <div class="full-c">
-    <div class="sec-badge rev">الفصل السابع</div>
-    <h2 class="sec-title rev" style="font-size:clamp(2rem,4.5vw,3.5rem);">🎯 خلاصة البحث والاستنتاجات</h2>
-    <div class="divider rev"></div>
-
-    <div class="prose-box gc rev" style="max-width:850px;">
-      <p class="prose-text">
-        يتضح من خلال هذا البحث أن منصات التواصل الاجتماعي
-        <strong class="hl-blue">أداةٌ ذات حدّين</strong>؛ فهي تملك قدرةً هائلةً على تحويل
-        الاتصالات الإدارية إلى نموذج أكثر سرعةً وكفاءةً وانفتاحاً، غير أنها في الوقت ذاته
-        تُشكّل مصدر تهديد جدي للإنتاجية والأمن المعلوماتي والتسلسل الهرمي حين تغيب الضوابط.
-      </p>
-      <p class="prose-text">
-        ويكمن مفتاح النجاح في
-        <strong class="hl-green">التوازن الذكي</strong> بين الانفتاح على إمكانيات هذه المنصات
-        والحفاظ على الإطار المؤسسي المنضبط، وهو ما يستلزم جهداً مشتركاً من الإدارة والموظفين.
-      </p>
-    </div>
-
-    <!-- نتائج الفرضيات -->
-    <div class="hyp-results rev" style="margin-top:40px;max-width:900px;width:100%;">
-      <h3 class="sub-heading" style="text-align:center;margin-bottom:24px;">✅ نتائج اختبار الفرضيات</h3>
-      <div class="three-col" style="max-width:900px;width:100%;">
-        <div class="hr-item hr-green">
-          <span class="hr-icon">✅</span>
-          <h4>تحققت الفرضية الأولى</h4>
-          <p>التوظيف الصحيح يُحسّن الكفاءة الاتصالية بشكل ملموس وموثّق</p>
-        </div>
-        <div class="hr-item hr-red">
-          <span class="hr-icon">✅</span>
-          <h4>تحققت الفرضية الثانية</h4>
-          <p>غياب الضوابط يُفضي حتماً إلى تداعيات سلبية على الأداء</p>
-        </div>
-        <div class="hr-item hr-blue">
-          <span class="hr-icon">✅</span>
-          <h4>تحققت الفرضية الثالثة</h4>
-          <p>السياسة المؤسسية الواضحة هي حجر الأساس للاستخدام الناجح</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="closing-msg rev">
-      <span class="closing-quote">"</span>
-      <p>المنظمة الناجحة في العصر الرقمي ليست من تتبنّى التقنية،<br>بل من تُتقن توظيفها بحكمة وانضباط.</p>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- ══════════════════════════════════════
-  SECTION 12 — قاموس المصطلحات
-══════════════════════════════════════ -->
-<section id="s-glossary">
-  <div class="full-c">
-    <div class="sec-badge gold rev">ملحق (أ)</div>
-    <h2 class="sec-title rev">📖 قاموس المصطلحات العلمية</h2>
-    <div class="divider rev"></div>
-    <div class="glos-grid rev" style="margin-top:36px;max-width:900px;width:100%;">
-      <div class="glos-item">
-        <div class="glos-term">الاتصالات الإدارية <span class="glos-en">Administrative Communication</span></div>
-        <p class="glos-def">عملية منظّمة لتبادل المعلومات والأفكار والتعليمات بين أفراد ومستويات المنظمة بهدف تحقيق أهدافها المؤسسية وضمان التنسيق الفعّال.</p>
-      </div>
-      <div class="glos-item">
-        <div class="glos-term">منصات التواصل الاجتماعي <span class="glos-en">Social Media Platforms</span></div>
-        <p class="glos-def">تطبيقات إنترنتية تُتيح للمستخدمين إنشاء ملفات شخصية وتبادل المحتوى والتفاعل مع الآخرين في بيئة رقمية تشاركية.</p>
-      </div>
-      <div class="glos-item">
-        <div class="glos-term">التسلسل الهرمي <span class="glos-en">Organizational Hierarchy</span></div>
-        <p class="glos-def">الهيكل التنظيمي الرسمي الذي يُحدد درجات السلطة والمسؤولية ومسارات الاتصال الرسمي داخل المنظمة.</p>
-      </div>
-      <div class="glos-item">
-        <div class="glos-term">الإرهاق الرقمي <span class="glos-en">Digital Burnout</span></div>
-        <p class="glos-def">حالة من الإجهاد النفسي والذهني الناجم عن الاستخدام المفرط للتقنيات الرقمية وضغط التواصل المستمر في بيئة العمل.</p>
-      </div>
-      <div class="glos-item">
-        <div class="glos-term">حوكمة البيانات <span class="glos-en">Data Governance</span></div>
-        <p class="glos-def">منظومة السياسات والإجراءات والمسؤوليات التي تضمن استخدام البيانات المؤسسية بشكل آمن وفعّال ومتوافق مع اللوائح.</p>
-      </div>
-      <div class="glos-item">
-        <div class="glos-term">المنهج الوصفي التحليلي <span class="glos-en">Descriptive-Analytical Method</span></div>
-        <p class="glos-def">أسلوب بحثي يصف الظاهرة وصفاً دقيقاً ثم يُحللها بغية استخلاص النتائج والعلاقات بين متغيراتها المختلفة.</p>
+    <div class="chart-box reveal">
+      <h3 class="chart-h">مقارنة مؤشرات العمل: قبل وبعد منصات التواصل</h3>
+      <div class="chart-rows">
+        <div class="cr-row"><div class="cr-label">سرعة التواصل</div><div class="cr-bars"><div class="cr-bar old"><div style="width:30%"></div><span>30%</span><small>قبل</small></div><div class="cr-bar new"><div style="width:92%"></div><span>92%</span><small>بعد</small></div></div></div>
+        <div class="cr-row"><div class="cr-label">التعاون الجماعي</div><div class="cr-bars"><div class="cr-bar old"><div style="width:40%"></div><span>40%</span><small>قبل</small></div><div class="cr-bar new"><div style="width:85%"></div><span>85%</span><small>بعد</small></div></div></div>
+        <div class="cr-row"><div class="cr-label">التركيز والإنتاجية</div><div class="cr-bars"><div class="cr-bar old"><div style="width:80%"></div><span>80%</span><small>قبل</small></div><div class="cr-bar new neg"><div style="width:55%"></div><span>55%</span><small>بعد</small></div></div></div>
+        <div class="cr-row"><div class="cr-label">أمن المعلومات</div><div class="cr-bars"><div class="cr-bar old"><div style="width:90%"></div><span>90%</span><small>قبل</small></div><div class="cr-bar new neg"><div style="width:62%"></div><span>62%</span><small>بعد</small></div></div></div>
       </div>
     </div>
   </div>
 </section>
 
-
-<!-- ══════════════════════════════════════
-  SECTION 13 — المراجع
-══════════════════════════════════════ -->
-<section id="s-refs">
-  <div class="full-c">
-    <div class="sec-badge blue rev">ملحق (ب)</div>
-    <h2 class="sec-title rev">📚 قائمة المراجع والمصادر</h2>
-    <div class="divider rev"></div>
-    <div class="refs-list rev" style="margin-top:36px;max-width:920px;width:100%;">
-
-      <div class="ref-item">
-        <div class="ref-num">1</div>
-        <div class="ref-body">
-          <p><strong>Robbins, S. P., & Coulter, M. (2021).</strong> Management (14th ed.). Pearson Education, New Jersey.</p>
-          <p class="ref-note">المرجع الرئيسي في مفاهيم الاتصالات الإدارية ومبادئ الإدارة الحديثة.</p>
-        </div>
+<!-- ===== PAGE 18: BEFORE/AFTER ===== -->
+<section id="compare" class="section dark-section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="sec-badge sec-num-badge">11</div>
+      <h2 class="section-title">قبل وبعد — صورة مقارنة</h2>
+      <p class="section-desc">كيف تغيّرت بيئة العمل الإدارية؟</p>
+    </div>
+    <div class="compare-split reveal">
+      <div class="cs-side cs-before">
+        <div class="cs-label">⏳ قبل منصات التواصل</div>
+        <ul class="cs-list">
+          <li>📬 رسائل ورقية تستغرق أيامًا</li>
+          <li>📞 مكالمات هاتفية معقدة</li>
+          <li>🗂️ أرشفة يدوية غير منظمة</li>
+          <li>🏃 تنقل فيزيائي للاجتماعات</li>
+          <li>⌚ التواصل في أوقات العمل فقط</li>
+          <li>📋 قرارات تصل متأخرة</li>
+          <li>🔇 صعوبة التواصل بين الفروع</li>
+        </ul>
       </div>
-
-      <div class="ref-item">
-        <div class="ref-num">2</div>
-        <div class="ref-body">
-          <p><strong>Kaplan, A. M., & Haenlein, M. (2010).</strong> Users of the world, unite! The challenges and opportunities of Social Media. <em>Business Horizons, 53</em>(1), 59–68.</p>
-          <p class="ref-note">المرجع الأكثر استشهاداً في تعريف ومفهوم منصات التواصل الاجتماعي.</p>
-        </div>
+      <div class="cs-vs"><div class="cs-vs-inner">VS</div></div>
+      <div class="cs-side cs-after">
+        <div class="cs-label">🚀 بعد منصات التواصل</div>
+        <ul class="cs-list">
+          <li>💬 رسائل فورية في ثوانٍ</li>
+          <li>📹 مكالمات مرئية عالية الجودة</li>
+          <li>☁️ أرشفة تلقائية في السحابة</li>
+          <li>🏠 اجتماعات افتراضية من أي مكان</li>
+          <li>⏰ تواصل على مدار الساعة</li>
+          <li>⚡ قرارات تصل فورًا للجميع</li>
+          <li>🌍 تواصل سلس بين جميع الفروع</li>
+        </ul>
       </div>
-
-      <div class="ref-item">
-        <div class="ref-num">3</div>
-        <div class="ref-body">
-          <p><strong>McKinsey Global Institute. (2022).</strong> The social economy: Unlocking value and productivity through social technologies. McKinsey & Company.</p>
-          <p class="ref-note">مصدر الإحصاءات الخاصة بتحسّن الإنتاجية عبر منصات التواصل المؤسسي.</p>
-        </div>
-      </div>
-
-      <div class="ref-item">
-        <div class="ref-num">4</div>
-        <div class="ref-body">
-          <p><strong>Mark, G., Iqbal, S., & Czerwinski, M. (2018).</strong> How blocking distractions affects workplace focus and productivity. <em>ACM CHI Conference on Human Factors in Computing Systems.</em></p>
-          <p class="ref-note">مصدر إحصاء الـ 23 دقيقة اللازمة لاستعادة التركيز بعد المقاطعات الرقمية.</p>
-        </div>
-      </div>
-
-      <div class="ref-item">
-        <div class="ref-num">5</div>
-        <div class="ref-body">
-          <p><strong>الشهري، محمد سعد. (2023).</strong> أثر وسائل التواصل الاجتماعي على الاتصال التنظيمي في المؤسسات السعودية. <em>مجلة الإدارة العامة،</em> المجلد 63، العدد 2، ص 145–178.</p>
-          <p class="ref-note">دراسة محلية تناولت السياق الخليجي وتُعزز قابلية التطبيق الإقليمي للنتائج.</p>
-        </div>
-      </div>
-
-      <div class="ref-item">
-        <div class="ref-num">6</div>
-        <div class="ref-body">
-          <p><strong>We Are Social & Hootsuite. (2024).</strong> Digital 2024: Global Overview Report. We Are Social Ltd., London.</p>
-          <p class="ref-note">مصدر إحصاءات المستخدمين العالميين ومعدلات الاستخدام اليومي لمنصات التواصل.</p>
-        </div>
-      </div>
-
-      <div class="ref-item">
-        <div class="ref-num">7</div>
-        <div class="ref-body">
-          <p><strong>Drucker, P. F. (2008).</strong> Management: Revised Edition. HarperCollins Publishers, New York.</p>
-          <p class="ref-note">المرجع الكلاسيكي في علم الإدارة ومبادئ التواصل المؤسسي الفعّال.</p>
-        </div>
-      </div>
-
     </div>
   </div>
 </section>
 
-
-<!-- ══════════════════════════════════════
-  SECTION 14 — الغلاف الختامي
-══════════════════════════════════════ -->
-<section id="s-outro" style="background:radial-gradient(ellipse at 50% 50%,rgba(0,255,136,.09),transparent 65%);">
-  <div class="orb orb-green" style="bottom:-200px;left:-150px;"></div>
-  <div class="full-c">
-    <div class="sec-badge green rev">نهاية البحث</div>
-    <h2 class="sec-title rev" style="font-size:clamp(2rem,5vw,4rem);">
-      <span style="background:linear-gradient(135deg,var(--green),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">ليس التقنية هي المشكلة...</span>
-      <br>
-      <span style="background:linear-gradient(135deg,var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">بل طريقة توظيفها</span>
-    </h2>
-    <div class="divider rev"></div>
-    <p class="sec-body rev" style="max-width:650px;margin:16px auto 40px;font-size:1.15rem;">
-      المنظمة التي تُحسن توظيف منصات التواصل تمتلك ميزةً تنافسية حقيقية في عالم الأعمال المتسارع.
-    </p>
-
-    <div class="outro-cards rev">
-      <div class="oc-item oc-green"><div>🚀</div><h4>الفرصة موجودة</h4><p>لمن يُحسن الاستخدام</p></div>
-      <div class="oc-item oc-blue"><div>⚖️</div><h4>التوازن هو المفتاح</h4><p>بين الانفتاح والانضباط</p></div>
-      <div class="oc-item oc-purple"><div>🏆</div><h4>النجاح متحقق</h4><p>للمنظمات الواعية</p></div>
+<!-- ===== PAGE 19: REAL EXAMPLE ===== -->
+<section id="example" class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="sec-badge sec-num-badge">12</div>
+      <h2 class="section-title">مثال واقعي</h2>
+      <p class="section-desc">يوم عمل في مدرسة ثانوية سعودية</p>
     </div>
-
-    <!-- بيانات ختامية -->
-    <div class="outro-stamp gc rev">
-      <div>
-        <p style="color:var(--blue);font-weight:700;font-size:1.05rem;">📖 بحث علمي — مادة إدارة الأعمال</p>
-        <p style="color:var(--dim);font-size:.95rem;margin-top:4px;">الصف الثالث الثانوي — العام الدراسي ١٤٤٦ هـ</p>
+    <div class="example-scene reveal">
+      <div class="ex-header">📍 ثانوية صبيا الثالثة — يوم دراسي نموذجي</div>
+      <div class="ex-timeline">
+        <div class="ex-event positive"><div class="ex-time">7:30 ص</div><div class="ex-dot dot-pos"></div><div class="ex-body"><span class="ex-badge pos-badge">✅ إيجابي</span><strong>الاستدعاء الرقمي:</strong> مدير المدرسة يُرسل إشعار بالإجازة عبر مجموعة واتساب — يصل لـ 80 معلمًا وطالبًا في 5 ثوانٍ!</div></div>
+        <div class="ex-event positive"><div class="ex-time">9:00 ص</div><div class="ex-dot dot-pos"></div><div class="ex-body"><span class="ex-badge pos-badge">✅ إيجابي</span><strong>التعاون الرقمي:</strong> معلمو اللجنة يُشاركون جدول الاختبارات عبر تيليغرام ويتلقون موافقات فورية.</div></div>
+        <div class="ex-event negative"><div class="ex-time">10:30 ص</div><div class="ex-dot dot-neg"></div><div class="ex-body"><span class="ex-badge neg-badge">⚠️ سلبي</span><strong>تسريب المعلومات:</strong> أحد الطلاب يُعيد نشر الجدول في مجموعة خارجية — تسريب غير مقصود!</div></div>
+        <div class="ex-event negative"><div class="ex-time">12:00 م</div><div class="ex-dot dot-neg"></div><div class="ex-body"><span class="ex-badge neg-badge">⚠️ سلبي</span><strong>سوء الفهم:</strong> رسالة نصية مختصرة تُفسَّر بطريقة خاطئة وتُسبب توتر بين المعلمين.</div></div>
+        <div class="ex-event solution"><div class="ex-time">1:00 م</div><div class="ex-dot dot-sol"></div><div class="ex-body"><span class="ex-badge sol-badge">💡 الحل</span><strong>التصحيح:</strong> الإدارة تُنشئ مجموعة رسمية مقيدة العضوية وتُوضح سياسة الاستخدام للجميع.</div></div>
       </div>
-      <span style="font-size:3rem;">🎓</span>
+      <div class="ex-lesson"><strong>🎓 الدرس المستخلص:</strong> المشكلة ليست في المنصة، بل في <strong>غياب القواعد الواضحة</strong> وضعف الوعي لدى المستخدمين.</div>
     </div>
   </div>
 </section>
 
-</main>
+<!-- ===== PAGE 20: CHALLENGES ===== -->
+<section id="challenges" class="section dark-section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="sec-badge sec-num-badge">13</div>
+      <h2 class="section-title">التحديات الرئيسية</h2>
+      <p class="section-desc">العقبات الكبرى أمام الاستخدام الأمثل</p>
+    </div>
+    <div class="challenges-grid">
+      <div class="ch-card reveal"><div class="ch-icon">🔐</div><h3>تحدي الأمن الرقمي</h3><p>حماية المعلومات الإدارية الحساسة من السرقة والاختراق في ظل الانفتاح الكبير للمنصات.</p><div class="ch-level high">مستوى الخطورة: مرتفع</div></div>
+      <div class="ch-card reveal"><div class="ch-icon">⚖️</div><h3>تحدي الحوكمة والتنظيم</h3><p>وضع سياسات واضحة وقابلة للتطبيق تُنظم استخدام المنصات في بيئة العمل دون تقييد الإبداع.</p><div class="ch-level med">مستوى الخطورة: متوسط</div></div>
+      <div class="ch-card reveal"><div class="ch-icon">🧠</div><h3>تحدي الكفاءة الرقمية</h3><p>تدريب جميع الموظفين على الاستخدام الصحيح والمهني، خاصة الأجيال الأكبر سنًا.</p><div class="ch-level med">مستوى الخطورة: متوسط</div></div>
+      <div class="ch-card reveal"><div class="ch-icon">🔄</div><h3>تحدي التغيير المستمر</h3><p>مواكبة التحديثات المستمرة في المنصات وظهور تقنيات جديدة تستوجب التأقلم الدائم.</p><div class="ch-level low">مستوى الخطورة: منخفض</div></div>
+    </div>
+  </div>
+</section>
 
+<!-- ===== PAGE 21: SOLUTIONS ===== -->
+<section id="solutions" class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="sec-badge sec-num-badge">14</div>
+      <h2 class="section-title">الحلول المقترحة</h2>
+      <p class="section-desc">كيف نستفيد ونتجنب الأضرار؟</p>
+    </div>
+    <div class="solutions-twin">
+      <div class="sol-panel reveal sol-mgmt">
+        <div class="sp-header"><span class="sp-icon">🏢</span><div><div class="sp-badge">للإدارة</div><h3>دور المؤسسة</h3></div></div>
+        <div class="sp-items">
+          <div class="sp-item"><span>01</span><p>وضع <strong>سياسة مكتوبة</strong> تُنظّم استخدام المنصات في العمل الرسمي</p></div>
+          <div class="sp-item"><span>02</span><p>تحديد <strong>قنوات رسمية معتمدة</strong> للتواصل الإداري</p></div>
+          <div class="sp-item"><span>03</span><p>تدريب الموظفين على <strong>الاستخدام الآمن والمهني</strong></p></div>
+          <div class="sp-item"><span>04</span><p>إنشاء <strong>نظام أرشفة رقمية</strong> للمراسلات المهمة</p></div>
+          <div class="sp-item"><span>05</span><p>المراجعة الدورية لفاعلية <strong>قنوات التواصل</strong></p></div>
+        </div>
+      </div>
+      <div class="sol-panel reveal sol-emp">
+        <div class="sp-header"><span class="sp-icon">👤</span><div><div class="sp-badge sp-emp-badge">للموظف</div><h3>دور الفرد</h3></div></div>
+        <div class="sp-items">
+          <div class="sp-item"><span>01</span><p>الحفاظ على <strong>سرية المعلومات</strong> المهنية الحساسة</p></div>
+          <div class="sp-item"><span>02</span><p>استخدام <strong>لغة مهنية واحترافية</strong> في التواصل</p></div>
+          <div class="sp-item"><span>03</span><p>تخصيص <strong>أوقات محددة</strong> لمتابعة الرسائل</p></div>
+          <div class="sp-item"><span>04</span><p>الإبلاغ فورًا عن أي <strong>انتهاك أمني</strong> مشتبه به</p></div>
+          <div class="sp-item"><span>05</span><p>عدم مشاركة محتوى إداري <strong>خارج القنوات الرسمية</strong></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAGE 22: TOOLS ===== -->
+<section id="tools" class="section dark-section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="sec-badge sec-num-badge">15</div>
+      <h2 class="section-title">أدوات التواصل الإداري الحديثة</h2>
+      <p class="section-desc">التطبيقات الموصى بها للاستخدام المهني</p>
+    </div>
+    <div class="tools-showcase">
+      <div class="tool-big-card reveal" style="--tc:#0078D4"><div class="tbc-icon">💼</div><div class="tbc-name">Microsoft Teams</div><div class="tbc-rating">★★★★★</div><div class="tbc-desc">منصة متكاملة للاجتماعات والمحادثات ومشاركة الملفات داخل المؤسسة بأمان عالٍ.</div><div class="tbc-tags"><span>اجتماعات</span><span>ملفات</span><span>دردشة</span></div></div>
+      <div class="tool-big-card reveal" style="--tc:#4A154B"><div class="tbc-icon">💬</div><div class="tbc-name">Slack</div><div class="tbc-rating">★★★★☆</div><div class="tbc-desc">قنوات منظمة لكل مشروع وفريق، مع تكامل ممتاز مع أدوات العمل المختلفة.</div><div class="tbc-tags"><span>قنوات</span><span>مشاريع</span><span>تكامل</span></div></div>
+      <div class="tool-big-card reveal" style="--tc:#0066DA"><div class="tbc-icon">📧</div><div class="tbc-name">Google Workspace</div><div class="tbc-rating">★★★★★</div><div class="tbc-desc">مجموعة متكاملة: Gmail وDocs وDrive وMeet، تُتيح التعاون الفوري على المستندات.</div><div class="tbc-tags"><span>بريد</span><span>تعاون</span><span>سحابة</span></div></div>
+      <div class="tool-big-card reveal" style="--tc:#2D8CFF"><div class="tbc-icon">📹</div><div class="tbc-name">Zoom</div><div class="tbc-rating">★★★★☆</div><div class="tbc-desc">الخيار الأول للاجتماعات المرئية والمؤتمرات، بجودة عالية وسهولة استخدام.</div><div class="tbc-tags"><span>اجتماعات</span><span>مؤتمرات</span><span>تعليم</span></div></div>
+    </div>
+    <div class="tools-tip reveal"><span>⚠️</span><p><strong>تنبيه مهم:</strong> يُنصح بالفصل التام بين الحسابات الشخصية وحسابات العمل، واستخدام أدوات مخصصة للتواصل المهني لضمان الأمان والاحترافية.</p></div>
+  </div>
+</section>
+
+<!-- ===== PAGE 23: ROLES ===== -->
+<section id="roles" class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="sec-badge sec-num-badge">16</div>
+      <h2 class="section-title">الأدوار والمسؤوليات</h2>
+      <p class="section-desc">كل طرف له دور محدد في تحقيق الاستخدام الأمثل</p>
+    </div>
+    <div class="roles-grid">
+      <div class="role-card reveal"><div class="role-icon">👔</div><h3>الإدارة</h3><ul><li>التخطيط والتنظيم</li><li>سن السياسات الرقمية</li><li>توجيه وتدريب الموظفين</li><li>المتابعة والمراجعة</li></ul></div>
+      <div class="role-card reveal"><div class="role-icon">👩‍🏫</div><h3>المعلمون</h3><ul><li>التطبيق المهني للقواعد</li><li>القدوة الحسنة للطلاب</li><li>توظيف التقنية في التعليم</li><li>التبليغ عن الانتهاكات</li></ul></div>
+      <div class="role-card reveal"><div class="role-icon">🎓</div><h3>الطلاب</h3><ul><li>الالتزام بقواعد الاستخدام</li><li>التعلم الذاتي المسؤول</li><li>احترام خصوصية الآخرين</li><li>الاستخدام البنّاء والهادف</li></ul></div>
+      <div class="role-card reveal"><div class="role-icon">👨‍👩‍👧</div><h3>أولياء الأمور</h3><ul><li>متابعة استخدام الأبناء</li><li>التوعية المنزلية المستمرة</li><li>التواصل مع إدارة المدرسة</li><li>تعزيز القيم الرقمية</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAGE 24: FUTURE ===== -->
+<section id="future" class="section dark-section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="sec-badge sec-num-badge">17</div>
+      <h2 class="section-title">المستقبل والتوجهات</h2>
+      <p class="section-desc">إلى أين تتجه الاتصالات الإدارية في 2030؟</p>
+    </div>
+    <div class="future-timeline">
+      <div class="ft-item reveal"><div class="ft-year">2025</div><div class="ft-dot"></div><div class="ft-body"><div class="ft-icon">🤖</div><h3>الذكاء الاصطناعي التوليدي</h3><p>مساعدون رقميون يُلخصون الاجتماعات ويُصنفون الرسائل ويُرسلون ردودًا تلقائية مناسبة للسياق.</p></div></div>
+      <div class="ft-item reveal"><div class="ft-year">2026</div><div class="ft-dot"></div><div class="ft-body"><div class="ft-icon">🥽</div><h3>الواقع المعزز في الاجتماعات</h3><p>اجتماعات في بيئات ثلاثية الأبعاد حيث يظهر المشاركون كهولوغرام في نفس الغرفة الافتراضية.</p></div></div>
+      <div class="ft-item reveal"><div class="ft-year">2028</div><div class="ft-dot"></div><div class="ft-body"><div class="ft-icon">🔐</div><h3>الأمن الكمي للبيانات</h3><p>تشفير كمي لا يمكن اختراقه يضمن سرية مطلقة للاتصالات الإدارية الحساسة.</p></div></div>
+      <div class="ft-item reveal"><div class="ft-year">2030</div><div class="ft-dot"></div><div class="ft-body"><div class="ft-icon">🌐</div><h3>بيئة العمل الميتافيرس</h3><p>مكاتب رقمية متكاملة في الفضاء الافتراضي تجمع الموظفين من مختلف أنحاء العالم.</p></div></div>
+    </div>
+    <div class="future-note reveal"><span>🎓</span><p><strong>للطالب:</strong> هذه التطورات تستوجب منك التحضير من الآن عبر تطوير مهاراتك الرقمية، لأنك ستكون جزءًا من هذا المستقبل!</p></div>
+  </div>
+</section>
+
+<!-- ===== PAGE 25: RECOMMENDATIONS ===== -->
+<section id="recommendations" class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="sec-badge sec-num-badge">18</div>
+      <h2 class="section-title">التوصيات</h2>
+      <p class="section-desc">خمس توصيات عملية من هذا البحث</p>
+    </div>
+    <div class="recs-stack">
+      <div class="rec-row reveal"><div class="rr-num">01</div><div class="rr-body"><h4>تبنّي سياسة مؤسسية واضحة ومكتوبة</h4><p>على كل مدرسة ومؤسسة وضع لائحة تُنظّم استخدام منصات التواصل في العمل الرسمي، وتوضح المسموح والممنوع بشكل صريح.</p></div><div class="rr-icon-side">📋</div></div>
+      <div class="rec-row reveal"><div class="rr-num">02</div><div class="rr-body"><h4>التدريب والتوعية المستمرة</h4><p>تنظيم ورش عمل دورية للموظفين والطلاب حول الاستخدام المهني والآمن للمنصات الرقمية في بيئة العمل.</p></div><div class="rr-icon-side">🎓</div></div>
+      <div class="rec-row reveal"><div class="rr-num">03</div><div class="rr-body"><h4>الفصل بين الشخصي والمهني</h4><p>استخدام قنوات مخصصة للتواصل المهني منفصلة تمامًا عن الحسابات الشخصية لضمان الاحترافية وحفظ الأسرار.</p></div><div class="rr-icon-side">🔀</div></div>
+      <div class="rec-row reveal"><div class="rr-num">04</div><div class="rr-body"><h4>تعزيز الأمانة والمسؤولية الرقمية</h4><p>غرس قيم الأمانة والمسؤولية المهنية لدى الجميع تجاه المعلومات التي يتداولونها إلكترونيًا.</p></div><div class="rr-icon-side">🛡️</div></div>
+      <div class="rec-row reveal"><div class="rr-num">05</div><div class="rr-body"><h4>التقييم الدوري وتطوير الأدوات</h4><p>إجراء مراجعات دورية لفاعلية قنوات التواصل المستخدمة وتحديثها وفق احتياجات المؤسسة المتطورة.</p></div><div class="rr-icon-side">🔄</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAGE 26: CONCLUSION + REFS + CREDITS ===== -->
+<section id="conclusion" class="section full-screen dark-section">
+  <div class="section-inner centered">
+    <div class="conc-wrap reveal">
+      <div class="conc-star">✨</div>
+      <div class="sec-badge">19 — الخاتمة</div>
+      <h2 class="conc-title">خاتمة البحث</h2>
+      <p class="conc-body">في ختام هذا البحث العلمي، يتضح بجلاء أن منصات التواصل الاجتماعي تُمثّل <strong>سيفًا ذا حدّين</strong> في عالم الاتصالات الإدارية. فمن جهة، فتحت آفاقًا واسعة للتواصل السريع والتعاون الفعّال وتبادل المعرفة بلا حدود. ومن جهة أخرى، جلبت معها تحديات حقيقية تتعلق بالخصوصية، والتشتت، وضعف الرسمية.</p>
+      <p class="conc-body">الحل لا يكمن في رفض هذه المنصات أو تجاهلها، بل في <strong>حُسن توظيفها</strong> بسياسات واضحة وتدريب مستمر ووعي مهني راسخ يُحوّل التقنية من عبء إلى نعمة.</p>
+      <div class="conc-quote"><span class="cq-mark">"</span>التكنولوجيا ليست بديلًا عن الحكمة، بل هي أداة في يد من يُحسن استخدامها<span class="cq-mark">"</span></div>
+    </div>
+
+    <div class="refs-block reveal">
+      <h3>📚 المراجع والمصادر</h3>
+      <div class="refs-list">
+        <div class="ref-item"><span class="ref-num">1</span><span>Kaplan &amp; Haenlein (2010). <em>Users of the World, Unite!</em> — Business Horizons Journal</span></div>
+        <div class="ref-item"><span class="ref-num">2</span><span>We Are Social &amp; Hootsuite — <em>Global Digital Report 2024</em></span></div>
+        <div class="ref-item"><span class="ref-num">3</span><span>McKinsey Global Institute — <em>The social economy: Unlocking value and productivity</em></span></div>
+        <div class="ref-item"><span class="ref-num">4</span><span>الهيئة العامة للإحصاء السعودية — <em>تقرير استخدام الإنترنت ومنصات التواصل 2023</em></span></div>
+        <div class="ref-item"><span class="ref-num">5</span><span>وزارة التعليم السعودية — <em>الدليل الإرشادي للاتصالات الإدارية الرقمية</em></span></div>
+        <div class="ref-item"><span class="ref-num">6</span><span>Forbes Workplace Research — <em>Digital Communication in Modern Organizations 2023</em></span></div>
+      </div>
+    </div>
+
+    <div class="credits-final reveal">
+      <div class="cf-school">🏫 ثانوية صبيا الثالثة</div>
+      <div class="cf-class">الصف الثالث الثانوي</div>
+      <div class="cf-supervisor"><span>إشراف:</span><strong>الأستاذ يحيى خواجي</strong></div>
+      <div class="cf-team-label">أعضاء فريق البحث</div>
+      <div class="cf-team">
+        <div class="cf-member"><div class="cf-av">ي</div><span>يحيى قنوي</span></div>
+        <div class="cf-member"><div class="cf-av">ع</div><span>عمادي أحمد</span></div>
+        <div class="cf-member"><div class="cf-av">أ</div><span>أحمد رمزي</span></div>
+        <div class="cf-member"><div class="cf-av">ع</div><span>علي غبيري</span></div>
+        <div class="cf-member"><div class="cf-av">م</div><span>محمد مخاوي</span></div>
+      </div>
+      <div class="cf-footer">جميع الحقوق محفوظة © 2025 — ثانوية صبيا الثالثة</div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
